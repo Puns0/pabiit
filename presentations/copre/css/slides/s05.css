@@ -1,0 +1,636 @@
+/* ==========================================================================
+   Slide s05 — "Read and write operations" (Fit Contract + --u scaling)
+   ========================================================================== */
+
+#s05 .s05-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.18rem, 0.45vh, 0.55rem);
+}
+
+#s05 .slide-title {
+  margin-bottom: 0;
+  line-height: 1.05;
+}
+
+.s05-mode-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.3rem, calc(var(--u) * 0.5), 0.75rem);
+}
+
+#s05 .s05-stage {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.22rem, calc(var(--u) * 0.35), 0.55rem);
+  align-content: stretch;
+}
+
+/* Top controls bar — own dedicated row below title, never overlaps title or clips chips */
+.s05-top-bar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.14rem, calc(var(--u) * 0.2), 0.35rem);
+  min-width: 0;
+  margin-bottom: 3px;
+}
+
+.s05-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(0.28rem, calc(var(--u) * 0.4), 0.65rem) clamp(0.5rem, calc(var(--u) * 0.85), 1rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.s05-seg-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.25rem, calc(var(--u) * 0.35), 0.55rem);
+}
+
+.s05-ctrl-label {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.s05-seg {
+  display: inline-flex;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--paper);
+}
+
+.s05-seg-btn {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  font-weight: 500;
+  padding: clamp(0.16rem, calc(var(--u) * 0.22), 0.38rem) clamp(0.45rem, calc(var(--u) * 0.58), 0.85rem);
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 0;
+  cursor: pointer;
+  line-height: 1.15;
+}
+
+.s05-seg-btn + .s05-seg-btn {
+  border-left: var(--border-w) solid var(--ink);
+}
+
+.s05-seg-btn.is-selected {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.s05-seg-btn:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: -2px;
+}
+
+.s05-step-btns {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.24rem, calc(var(--u) * 0.34), 0.55rem);
+}
+
+.s05-btn {
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  padding: clamp(0.18rem, calc(var(--u) * 0.22), 0.38rem) clamp(0.45rem, calc(var(--u) * 0.58), 0.85rem);
+  line-height: 1.15;
+}
+
+.s05-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.s05-stepper {
+  min-width: 0;
+}
+
+.s05-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.2rem, calc(var(--u) * 0.28), 0.48rem);
+}
+
+#s05 .stepper-chip {
+  font-size: clamp(1rem, calc(var(--u) * 0.9), 1.12rem);
+  padding: clamp(0.12rem, calc(var(--u) * 0.16), 0.28rem) clamp(0.32rem, calc(var(--u) * 0.42), 0.66rem);
+  line-height: 1.15;
+}
+
+/* Main 12-column layout */
+#s05 .s05-grid {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  align-items: stretch;
+}
+
+/* Left 6 columns: 6T cell + bit-line column panel */
+.s05-fig-panel {
+  grid-column: 1 / span 6;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.2rem, calc(var(--u) * 0.3), 0.5rem);
+  padding: clamp(0.4rem, calc(var(--u) * 0.6), 1rem);
+  background-color: var(--paper-2);
+}
+
+.s05-fig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.s05-state-badge {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 1.05), 1.25rem);
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.12rem 0.5rem;
+}
+
+.s05-state-badge.is-flipped {
+  background-color: var(--green-2);
+  border-color: var(--green);
+}
+
+.s05-svg-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s05-cell-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Schematic SVG typography & stroke semantics */
+.s05-svg-mono {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s05-svg-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s05-svg-body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s05-rail {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.s05-wire {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s05-wire.is-high {
+  stroke: var(--vermilion);
+  stroke-width: 2.8;
+}
+
+.s05-bubble {
+  fill: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s05-cell-frame {
+  fill: var(--paper);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.s05-bitline {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: none;
+  transition: stroke 180ms ease;
+}
+
+.s05-bitline.is-high {
+  stroke: var(--vermilion);
+  stroke-width: 3.4;
+}
+
+.s05-bitline.is-low {
+  stroke: var(--ink);
+  stroke-width: 3.4;
+}
+
+.s05-bitline.is-float {
+  stroke: var(--ink-soft);
+  stroke-dasharray: 6 6;
+  stroke-width: 2.2;
+}
+
+.s05-bitline.is-droop {
+  stroke: var(--vermilion);
+  stroke-dasharray: 9 4;
+  stroke-width: 2.8;
+}
+
+.s05-wl-wire {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  fill: none;
+  transition: stroke 180ms ease;
+}
+
+.s05-wl-wire.is-high {
+  stroke: var(--vermilion);
+  stroke-width: 3.4;
+}
+
+.s05-cross-wire {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+
+.s05-cross-wire.is-high {
+  stroke: var(--vermilion);
+  stroke-width: 2.6;
+}
+
+.s05-block-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.s05-block.is-lit .s05-block-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.6;
+}
+
+.s05-tx-box {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.s05-tx.is-lit .s05-tx-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+}
+
+.s05-tx.is-win .s05-tx-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.6;
+}
+
+.s05-tx.is-lose .s05-tx-box {
+  fill: var(--paper-3);
+  stroke: var(--ink-soft);
+  stroke-dasharray: 4 3;
+}
+
+.s05-node-dot {
+  fill: var(--ink);
+}
+
+.s05-node-dot.is-high {
+  fill: var(--vermilion);
+}
+
+.s05-node-rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s05-node-val {
+  font-size: 18px;
+  fill: var(--ink);
+}
+
+.s05-node-badge.is-high .s05-node-rect {
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+}
+
+.s05-node-badge.is-high .s05-node-val {
+  fill: var(--paper);
+}
+
+/* Tug-of-war margin SVG box */
+.s05-tug-bg {
+  fill: var(--paper);
+  stroke: var(--vermilion);
+  stroke-width: 2.4;
+}
+
+.s05-tug-tag {
+  fill: var(--vermilion);
+  font-size: 21px;
+}
+
+.s05-tug-rope {
+  stroke: var(--ink);
+  stroke-width: 2.8;
+}
+
+.s05-tug-knot {
+  fill: var(--vermilion);
+}
+
+.s05-tug-win-arrow {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s05-tug-lose-arrow {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s05-tug-pair {
+  fill: var(--vermilion);
+  font-size: 21px;
+}
+
+.s05-tug-sub {
+  fill: var(--ink);
+  font-size: 21px;
+}
+
+/* Animated current flow paths */
+.s05-flow {
+  stroke: var(--vermilion);
+  stroke-width: 3;
+  stroke-dasharray: 6 8;
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.s05-flow.is-flowing {
+  opacity: 1;
+}
+
+#s05:not(.is-active) .s05-flow.is-flowing {
+  animation-play-state: paused;
+}
+
+/* Right 6 columns: Waveforms + Caption + .explain */
+.s05-right-col {
+  grid-column: 7 / span 6;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: clamp(0.18rem, calc(var(--u) * 0.28), 0.55rem);
+}
+
+.s05-wave-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.08rem, calc(var(--u) * 0.14), 0.3rem);
+  padding: clamp(0.22rem, calc(var(--u) * 0.35), 0.8rem) clamp(0.35rem, calc(var(--u) * 0.5), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s05-wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.s05-wave-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.92), 1.15rem);
+  color: var(--ink-soft);
+}
+
+.s05-wave-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  display: block;
+}
+
+.s05-wf-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s05-wf-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s05-wf-val.is-high {
+  fill: var(--vermilion);
+}
+
+.s05-wf-val.is-float {
+  fill: var(--ink-soft);
+}
+
+.s05-wf-grid {
+  stroke: var(--paper-3);
+  stroke-width: 1.5;
+}
+
+.s05-wf-cursor {
+  stroke: var(--vermilion);
+  stroke-width: 2.2;
+  stroke-dasharray: 4 3;
+}
+
+.s05-wf-seg-high {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s05-wf-seg-low {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s05-wf-seg-float {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.4;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+}
+
+.s05-wf-split-note {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  fill: var(--vermilion);
+}
+
+/* Step caption callout rule */
+.s05-caption-rule {
+  font-size: clamp(1rem, calc(var(--u) * 1.12), 1.4rem);
+  line-height: 1.22;
+  padding-top: 0.05rem;
+  padding-bottom: 0.05rem;
+}
+
+/* Compact .explain tuning with IN PLAIN WORDS on its own block line */
+#s05 .s05-explain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.22rem, calc(var(--u) * 0.3), 0.55rem);
+  padding: clamp(0.35rem, calc(var(--u) * 0.45), 0.85rem) clamp(0.5rem, calc(var(--u) * 0.65), 1.05rem);
+}
+
+#s05 .s05-explain .explain-head {
+  display: block;
+  margin-bottom: 0;
+}
+
+#s05 .s05-explain .explain-body {
+  display: block;
+  font-size: clamp(1rem, calc(var(--u) * 1.18), 1.55rem);
+  line-height: 1.24;
+}
+
+#s05 .s05-explain .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12rem 0.85rem;
+  margin-top: clamp(0.2rem, calc(var(--u) * 0.28), 0.45rem);
+  padding-top: clamp(0.16rem, calc(var(--u) * 0.22), 0.35rem);
+  border-top: 1px solid var(--paper-3);
+}
+
+#s05 .s05-explain .terms li {
+  font-size: clamp(1rem, calc(var(--u) * 0.92), 1.12rem);
+  line-height: 1.16;
+}
+
+@media (max-width: 1440px), (max-height: 820px) {
+  #s05 .s05-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+  #s05 .s05-explain .terms {
+    gap: 0.1rem 0.6rem;
+    margin-top: 0.2rem;
+    padding-top: 0.16rem;
+  }
+  #s05 .s05-explain .terms li {
+    font-size: 16px;
+    line-height: 1.14;
+  }
+  .s05-caption-rule {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s05 .s05-flow.is-flowing {
+  animation: none !important;
+}
+
+html.reduce-motion #s05 * {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s05 .s05-flow.is-flowing {
+    animation: none !important;
+  }
+  #s05 * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Narrow / portrait (< 1100px) */
+@media (max-width: 1099px) {
+  #s05 .s05-grid {
+    height: auto;
+    align-items: start;
+  }
+  .s05-fig-panel,
+  .s05-right-col {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+  .s05-fig-panel {
+    height: clamp(210px, 32vh, 360px);
+  }
+  .s05-right-col {
+    grid-template-rows: auto auto auto;
+  }
+  .s05-wave-panel {
+    height: clamp(160px, 24vh, 260px);
+  }
+}

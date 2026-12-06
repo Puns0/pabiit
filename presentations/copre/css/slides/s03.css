@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Slide s03 — "What 'static' means" (Fit Contract + Power-Cut Sim)
+   ========================================================================== */
+
+#s03 .s03-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.25rem, 0.8vh, 0.85rem);
+}
+
+#s03 .s03-head-block {
+  max-width: calc(100% - clamp(350px, calc(var(--u) * 33), 580px));
+  min-width: 0;
+}
+
+/* Sticky N3 inside .slide-body top-right margin */
+#s03 .sticky-slot {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  width: clamp(330px, calc(var(--u) * 32), 560px);
+  padding: 28px 14px 12px;
+}
+
+#s03 .sticky-answer {
+  font-size: clamp(1rem, calc(var(--u) * 1.25), 1.75rem);
+  line-height: 1.16;
+  margin-bottom: 0.35rem;
+}
+
+/* Mini two-box graphic inside N3 answer */
+.s03-n3-graphic {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--rule-faint);
+}
+
+.s03-n3-graphic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(34px, calc(var(--u) * 2.7), 56px);
+}
+
+@keyframes s03N3PlugPull {
+  0%, 15%   { transform: translateX(0px); }
+  55%, 100% { transform: translateX(18px); }
+}
+
+@keyframes s03N3RamFade {
+  0%, 25%   { opacity: 1; }
+  65%, 100% { opacity: 0.25; }
+}
+
+.s03-n3-plug {
+  animation: s03N3PlugPull 3.2s var(--ease-entrance) infinite alternate;
+}
+
+.s03-n3-ram-data {
+  animation: s03N3RamFade 3.2s var(--ease-entrance) infinite alternate;
+}
+
+#s03:not(.is-active) .s03-n3-plug,
+#s03:not(.is-active) .s03-n3-ram-data {
+  animation-play-state: paused;
+}
+
+/* Main stage */
+#s03 .s03-stage {
+  min-height: 0;
+  display: grid;
+  align-content: stretch;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#s03 .s03-grid {
+  height: 100%;
+  max-height: 100%;
+  align-items: center;
+}
+
+/* Left 5 columns: definitions + .explain + .legend */
+.s03-left-col {
+  grid-column: 1 / span 5;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.28rem, calc(var(--u) * 0.45), 0.75rem);
+}
+
+.s03-def {
+  padding: clamp(0.4rem, calc(var(--u) * 0.52), 0.85rem) clamp(0.6rem, calc(var(--u) * 0.8), 1.15rem);
+  font-size: var(--text-body);
+  line-height: 1.28;
+}
+
+.s03-coming-up {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.s03-link {
+  color: var(--vermilion);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.s03-legend {
+  padding-top: 0.1rem;
+}
+
+@media (max-height: 820px) {
+  #s03 .s03-left-col {
+    gap: clamp(0.18rem, 0.35vh, 0.35rem);
+  }
+  #s03 .s03-def,
+  #s03 .s03-explain {
+    padding: 0.32rem 0.6rem;
+    gap: 0.2rem;
+  }
+  #s03 .s03-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.22;
+  }
+  #s03 .s03-explain .terms li {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+}
+
+@media (max-height: 750px) {
+  .s03-legend {
+    display: none;
+  }
+}
+
+/* Right 7 columns: Power-Cut Sim */
+.s03-sim-col {
+  grid-column: 6 / span 7;
+  min-height: 0;
+  align-self: end;
+}
+
+.s03-sim {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, calc(var(--u) * 0.45), 0.75rem);
+  padding: clamp(0.55rem, calc(var(--u) * 0.8), 1.25rem);
+}
+
+.s03-power-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.s03-switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.6rem, calc(var(--u) * 0.9), 1.25rem);
+}
+
+.s03-led {
+  width: clamp(12px, calc(var(--u) * 0.9), 18px);
+  height: clamp(12px, calc(var(--u) * 0.9), 18px);
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background-color: var(--paper-3);
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.s03-led.is-lit {
+  background-color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.s03-plug-svg {
+  width: clamp(50px, calc(var(--u) * 3.8), 72px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.s03-plug-body {
+  transition: transform 350ms var(--ease-entrance);
+}
+
+.s03-plug-svg.is-pulled .s03-plug-body {
+  transform: translateX(18px);
+}
+
+/* Supply rail */
+.s03-rail-wrap {
+  width: 100%;
+  height: clamp(20px, 3vh, 34px);
+}
+
+.s03-rail-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.s03-rail-line {
+  fill: none;
+  stroke: var(--rule-faint);
+  stroke-width: 2;
+}
+
+.s03-rail-line.is-on {
+  stroke: var(--vermilion);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 8;
+  animation: flowDash 1s var(--ease-linear) infinite;
+}
+
+#s03:not(.is-active) .s03-rail-line.is-on {
+  animation-play-state: paused;
+}
+
+/* Chips grid */
+.s03-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, calc(var(--u) * 1.1), 1.6rem);
+}
+
+.s03-chip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.3rem, calc(var(--u) * 0.45), 0.7rem);
+  min-width: 0;
+}
+
+.s03-chip-fig {
+  width: 100%;
+  height: clamp(46px, 7vh, 78px);
+  align-items: center;
+}
+
+.s03-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(2px, calc(var(--u) * 0.18), 5px);
+}
+
+.s03-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  line-height: 1;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background-color: var(--paper);
+  color: var(--ink);
+  transition:
+    opacity 300ms var(--ease-entrance),
+    background-color 300ms var(--ease-entrance);
+}
+
+.s03-cell--1 {
+  background-color: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+
+.s03-cell--0 {
+  background-color: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.s03-cell--unknown {
+  background-color: var(--paper-3);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--paper-3),
+    var(--paper-3) 4px,
+    var(--rule-faint) 4px,
+    var(--rule-faint) 7px
+  );
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.s03-strip.is-fading .s03-cell {
+  opacity: 0.25;
+  transition: opacity 600ms var(--ease-entrance);
+}
+
+.s03-cell-qbadge {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  padding: 0 2px;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.s03-chip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-height: clamp(1.8rem, calc(var(--u) * 1.9), 2.5rem);
+}
+
+.s03-char-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background-color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+}
+
+.s03-byte-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.s03-readout {
+  padding-top: clamp(0.25rem, calc(var(--u) * 0.35), 0.5rem);
+  border-top: 1px solid var(--rule-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* Narrow / portrait (< 1100px) */
+@media (max-width: 1099px) {
+  #s03 .s03-body {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  #s03 .s03-head-block {
+    max-width: none;
+  }
+
+  #s03 .sticky-slot {
+    position: static;
+    width: min(100%, 480px);
+  }
+
+  #s03 .s03-grid {
+    height: auto;
+    align-items: start;
+  }
+
+  .s03-left-col,
+  .s03-sim-col {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+
+  .s03-left-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .s03-explain {
+    grid-column: 1 / -1;
+  }
+
+  .s03-def {
+    font-size: var(--text-caption);
+    padding: 0.35rem 0.55rem;
+  }
+
+  .s03-chip-fig {
+    height: clamp(38px, 5vh, 60px);
+  }
+
+  .s03-legend {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .s03-left-col {
+    grid-template-columns: 1fr 1fr;
+  }
+  .s03-coming-up {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .s03-chips-grid {
+    grid-template-columns: 1fr;
+  }
+}

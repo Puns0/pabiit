@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1C1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chef toque and shoulders -->
+  <path d="M21 28C16 27 14 21 17 17C19 14 23 14 25 15C26 11 30 9 32 9C34 9 38 11 39 15C41 14 45 14 47 17C50 21 48 27 43 28V35H21V28Z" fill="#F2EBDC"/>
+  <rect x="21" y="30" width="22" height="5" fill="#E23D1B"/>
+  <!-- Face / collar -->
+  <path d="M24 35V40C24 44.5 27.5 47.5 32 47.5C36.5 47.5 40 44.5 40 40V35" fill="#E9E0CC"/>
+  <path d="M16 56C17 50 23 47.5 32 47.5C41 47.5 47 50 48 56" fill="#E9E0CC"/>
+</svg>

@@ -1,0 +1,713 @@
+/* ==========================================================================
+   Shared Components — Section 4.3, 4.5, 5 & 7.1
+   ========================================================================== */
+
+/* 1. Cards & Panels (.panel) */
+.panel {
+  background-color: var(--paper-2);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.panel--hero {
+  box-shadow: var(--shadow-hero);
+}
+
+/* 2. Buttons (.btn) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.05rem;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) ease,
+    color var(--dur-hover) ease,
+    transform var(--dur-hover) ease,
+    box-shadow var(--dur-hover) ease;
+}
+
+.btn--hero {
+  box-shadow: var(--shadow-hero);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--vermilion);
+  color: var(--paper);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  background-color: var(--paper-3);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* 3. DIP-style Toggle Switch (.switch) */
+.switch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+}
+
+.switch-label {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.switch-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 30px;
+  padding: 3px;
+  background-color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.switch-knob {
+  display: block;
+  width: 22px;
+  height: 20px;
+  background-color: var(--paper);
+  border-radius: 1px;
+  transform: translateX(0);
+  transition: transform var(--dur-hover) ease, background-color var(--dur-hover) ease;
+}
+
+.switch-control[aria-checked="true"] .switch-knob {
+  transform: translateX(25px);
+  background-color: var(--vermilion);
+}
+
+.switch-state {
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.switch-control[aria-checked="true"] + .switch-state {
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+/* 4. Tag (.tag) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15em 0.55em;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.tag--high {
+  background-color: var(--vermilion-2);
+  border-color: var(--vermilion);
+  color: var(--ink);
+}
+
+.tag--ok {
+  background-color: var(--green-2);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+/* 5. Datasheet Table (.table-ds) */
+.table-ds {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink);
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+}
+
+.table-ds thead th {
+  background-color: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table-ds tbody tr:nth-child(even) {
+  background-color: var(--paper-2);
+}
+
+.table-ds tbody td,
+.table-ds tbody th {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+}
+
+/* 6. Tooltip (.has-tooltip / .tooltip) */
+.has-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 90ms ease;
+}
+
+.has-tooltip:hover .tooltip,
+.has-tooltip:focus-within .tooltip,
+.tooltip.is-open {
+  opacity: 1;
+}
+
+/* 7. Callout rule (.callout-rule) */
+.callout-rule {
+  border-left: 4px solid var(--vermilion);
+  padding: 0.35rem 0 0.35rem 1.25rem;
+}
+
+.callout-rule-lead {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+/* 8. Figure wrapper (.fig) */
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  min-width: 0;
+}
+
+.fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+.fig-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}
+
+/* 9. Stepper (.stepper) */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stepper-chips {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stepper-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  padding: 0.35rem 0.7rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.stepper-chip[aria-current="step"],
+.stepper-chip.is-active {
+  background-color: var(--vermilion);
+  color: var(--paper);
+  border-color: var(--vermilion);
+}
+
+/* 10. Signal Color Legend (.legend) */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 4px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.legend-swatch--high {
+  background-color: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+
+.legend-swatch--low {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.legend-swatch--unknown {
+  background-color: var(--paper-3);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--paper-3),
+    var(--paper-3) 4px,
+    var(--rule-faint) 4px,
+    var(--rule-faint) 7px
+  );
+  color: var(--ink);
+}
+
+.legend-swatch--ok {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+
+.legend-swatch--flow {
+  background-color: var(--paper);
+  color: var(--vermilion);
+  border-style: dashed;
+  border-color: var(--vermilion);
+}
+
+/* 11. Hint (.hint) with <= 1 Hz blinking underscore */
+@keyframes hintBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hint::after {
+  content: "_";
+  margin-left: 0.2em;
+  color: var(--vermilion);
+  animation: hintBlink 1.2s steps(1, end) infinite;
+}
+
+/* 12. Sim Unavailable Fallback (.sim-fallback) */
+.sim-fallback {
+  background-color: var(--paper-2);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sim-fallback-msg {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--ink);
+}
+
+/* 13. Sticky Note Component (.sticky, Section 7.1) — positioned inside .slide-body */
+.sticky-slot {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  padding: 24px 14px 12px;
+  z-index: 20;
+  width: clamp(304px, calc(var(--u) * 21.5), 400px);
+  pointer-events: auto;
+}
+
+.sticky-slot--left {
+  right: auto;
+  left: 6px;
+}
+
+.sticky-slot:empty {
+  display: none;
+}
+
+.sticky {
+  position: relative;
+  perspective: 900px;
+  transform: rotate(var(--sticky-rot, -1.5deg)) translateY(-28px);
+  opacity: 0;
+  transition:
+    opacity 420ms var(--ease-entrance),
+    transform 480ms cubic-bezier(0.2, 0.85, 0.35, 1.15);
+}
+
+.sticky.is-dropped {
+  opacity: 1;
+  transform: rotate(var(--sticky-rot, -1.5deg)) translateY(0);
+}
+
+.sticky-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: clamp(1.35rem, calc(var(--u) * 1.4), 1.85rem) clamp(0.9rem, calc(var(--u) * 1), 1.25rem) clamp(0.75rem, calc(var(--u) * 0.85), 1.1rem);
+  background-color: var(--sticky);
+  border: var(--border-w) solid var(--sticky-edge);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sticky);
+  color: var(--ink);
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 175ms ease-in-out;
+}
+
+.sticky-card.is-flipping {
+  transform: rotateX(90deg);
+}
+
+.sticky-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: max-content;
+  max-width: none;
+  padding: 0.12rem 0.45rem;
+  background-color: rgba(242, 235, 220, 0.72);
+  border: 1px solid var(--rule-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.sticky-question {
+  font-family: var(--font-sticky);
+  font-weight: 600;
+  font-size: var(--text-sticky-q);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.sticky-answer {
+  font-family: var(--font-sticky);
+  font-weight: 600;
+  font-size: var(--text-sticky-a);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.sticky-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}
+
+.sticky-face[hidden] {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .sticky-slot {
+    position: static;
+    width: min(100%, 480px);
+    padding: 14px 10px 8px;
+    margin: 0;
+  }
+}
+
+/* 14. Global Overlays (Overview Grid, Speaker Cues, Help Modal, Jump Indicator) */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--paper);
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  overflow-y: auto;
+}
+
+.overlay-backdrop[hidden] {
+  display: none;
+}
+
+.overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-bottom: var(--border-w) solid var(--rule);
+}
+
+.overlay-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sub);
+  text-transform: uppercase;
+}
+
+/* Overview Grid (G) */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-2);
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  text-align: left;
+  padding: var(--space-2);
+  background-color: var(--paper-2);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--ink);
+  transition: background-color var(--dur-hover) ease, transform var(--dur-hover) ease;
+}
+
+.overview-card:hover {
+  background-color: var(--vermilion-2);
+}
+
+.overview-card.is-current {
+  border-color: var(--vermilion);
+  box-shadow: var(--shadow-hero);
+}
+
+.overview-card[hidden] {
+  display: none;
+}
+
+.overview-card-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.overview-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sub);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Speaker Cue Floating Card (S) */
+.speaker-cues {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-4);
+  width: min(400px, calc(100vw - 2rem));
+  z-index: 95;
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hero);
+  padding: var(--space-2) var(--space-3);
+}
+
+.speaker-cues[hidden] {
+  display: none;
+}
+
+.speaker-cues-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.speaker-cues-body {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--ink);
+}
+
+/* Help Overlay (?) */
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.help-section-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.help-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Numeric Jump Buffer Indicator */
+.jump-indicator {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-4);
+  z-index: 95;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  border-radius: var(--radius-sm);
+}
+
+.jump-indicator[hidden] {
+  display: none;
+}
+
+
+/* 15. Plain-words explanation panel (.explain, .terms — Revision 2) */
+.explain {
+  background-color: var(--paper-2);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: clamp(0.65rem, calc(var(--u) * 0.9), 1.35rem) clamp(0.75rem, calc(var(--u) * 1.1), 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, calc(var(--u) * 0.55), 0.85rem);
+  min-width: 0;
+  min-height: 0;
+}
+
+.explain-head {
+  display: block;
+  margin-bottom: calc(var(--u) * 0.25);
+}
+
+.explain-head .tag {
+  display: inline-flex;
+}
+
+.explain-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.terms {
+  margin: 0;
+  padding: clamp(0.35rem, calc(var(--u) * 0.45), 0.65rem) 0 0;
+  border-top: 1px solid var(--rule-faint);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, calc(var(--u) * 0.25), 0.4rem);
+}
+
+.terms li {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.terms-key {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+html.hide-explain .explain {
+  display: none !important;
+}

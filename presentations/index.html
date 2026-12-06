@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presentations — PABIT</title>
+  <meta name="description" content="Explore interactive presentations by Puneet — 3D VHS Tape Arc Showcase" />
+
+  <link rel="preload" href="/assets/vendor/three.min.js" as="script" />
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/24l721ux8dkx7.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>try{sessionStorage.setItem("navSeen","1")}catch(e){}window.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var href=a.getAttribute("href");if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("http")||href.startsWith("tel:")||a.target==="_blank"||a.hasAttribute("download"))return;try{sessionStorage.setItem("navSeen","1")}catch(err){}if(href===window.location.pathname){e.preventDefault();return;}e.stopPropagation();e.stopImmediatePropagation();},true);</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+  <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
+  <style>
+    @media (min-width: 769px) {
+      .vhs-nav {
+        left: auto !important;
+        right: var(--margin) !important;
+        width: auto !important;
+        justify-content: flex-end !important;
+        gap: clamp(18px, 2vw, 32px) !important;
+      }
+      .vhs-nav > .rv {
+        position: static !important;
+      }
+    }
+    @media (max-width: 768px) {
+      body:has(#projectsDeckContainer) .vhs-home,
+      .vhs:has(#projectsDeckContainer) .vhs-home {
+        right: calc(var(--margin) + 188px) !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="neuemontreal_705b3d90-module__U6r8ya__variable mono_1ff2e079-module__Y1-KXq__variable display_877b2927-module__pMBHAq__variable bit_76cc551e-module__fPAsiq__variable">
+  <script>try{if(localStorage.getItem("bw")==="1")document.documentElement.classList.add("bw")}catch(e){}</script>
+
+  <div class="tv">
+    <main class="vhs">
+      <!-- CRT Screen Overlay at z-index: 25 -->
+      <div class="vhs-crt" aria-hidden="true">
+        <canvas class="vhs-crt-lines" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"><div class="grain-layer"></div></div>
+        <div class="vhs-crt-roll"></div>
+      </div>
+
+      <!-- Retro CRT Header at z-index: 20 -->
+      <header class="vhs-head" data-tape-top="true" style="--source-ch:9;--first-ch:7">
+        <a class="vhs-logo" href="/" aria-label="PABIT — home">
+          <span class="vhs-logo-mark">
+            <span class="vhs-logo-i is-in">
+              <picture>
+                <source media="(max-width: 700px)" srcSet="/brand/pabit-logo.svg" width="210" height="64"/>
+                <img src="/brand/pabit-logo.svg" width="210" height="64" alt="PABIT — home"/>
+              </picture>
+            </span>
+          </span>
+          <img class="vhs-logo-rule" src="/brand/logo-rule.svg" width="210" height="1" alt=""/>
+        </a>
+
+        <span class="rv vhs-counter"><span class="rv-i rv-in"><span class="vhs-live-counter">00:00:00</span></span></span>
+        <span class="rv vhs-home"><span class="rv-i rv-in"><a href="/">Home</a></span></span>
+
+        <nav class="vhs-nav">
+          <span class="rv vhs-nav-projects"><span class="rv-i rv-in"><a href="/presentations" aria-current="page" style="color:#ffffff;">Presentations</a></span></span>
+          <span class="rv vhs-nav-about"><span class="rv-i rv-in"><a href="/profile">Profile</a></span></span>
+          <span class="rv vhs-nav-gallery"><span class="rv-i rv-in"><a href="/news-watch">News Watch</a></span></span>
+          <span class="rv"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev">Contact</a></span></span>
+        </nav>
+      </header>
+
+      <!-- 3D WebGL Canvas at z-index: 30 (ABOVE CRT overlay, so artwork retains 100% original colors!) -->
+      <section class="vhs-canvas pj-deck-stage" id="projectsDeckContainer" role="region" aria-label="Presentations Deck"></section>
+
+      <!-- Presentation Showcase Content at z-index: 20 (Under CRT scanlines for authentic CRT text) -->
+      <div class="pj-showcase-stage" id="pjShowcaseStage" aria-label="Presentation Details">
+        <div class="pj-showcase-inner">
+          <!-- Clickable Title Linking to Presentation Page -->
+          <div class="pj-title-section">
+            <p class="pj-active-badge" id="pjActiveBadge">[TAPE 01]</p>
+            <h1 class="pj-title-name">
+              <a class="vhs-title-link" id="pjTitleLink" href="/presentations/robotics-and-ai-drones/robotics-and-ai-drones.html" aria-label="Open Presentation">
+                <span id="pjActiveTitle">Robotics &amp; AI-Powered Drones</span>
+              </a>
+            </h1>
+            <p class="pj-active-discipline" id="pjActiveDiscipline">Autonomous Systems • Edge AI • 2026</p>
+            <p class="pj-mobile-desc" id="pjMobileDesc">Exploring how embodied intelligence powers autonomous manipulators, aerial swarms, and defense platforms.</p>
+          </div>
+
+          <!-- Upper Block: Image / Brief (NO BOXES, NO BORDERS) -->
+          <div class="pj-showcase-upper" id="pjShowcaseUpper"></div>
+
+          <!-- Lower Block: Description & Metadata (NO BOXES, NO BORDERS) -->
+          <div class="pj-showcase-lower" id="pjShowcaseLower"></div>
+        </div>
+      </div>
+
+      <!-- Retro CRT Footer at z-index: 20 -->
+      <footer class="vhs-foot" style="--source-ch:9;--first-ch:7">
+        <span class="rv"><span class="rv-i rv-in"><span class="vhs-live-clock">00:00</span><span class="vhs-tz vhs-live-tz"> SAST</span></span></span>
+        <span class="rv vhs-bw"><span class="rv-i rv-in"><button type="button" role="switch" aria-checked="false" class="vhs-bw-toggle">B&amp;W <span aria-hidden="true">[OFF]</span></button></span></span>
+        <span class="rv vhs-source"><span class="rv-i rv-in"><span class="vhs-source-label">Source: PC / Windows</span></span></span>
+        <span class="rv vhs-email"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev" aria-live="polite">Email</a></span></span>
+      </footer>
+    </main>
+
+    <!-- CRT TV Glass Overlay -->
+    <div class="tv-glass" aria-hidden="true"></div>
+
+    <!-- Real-Time Zero-Lag Retro Cursor Follower -->
+    <div class="pj-cursor-tracker" id="pjCursorTracker" aria-hidden="true">
+      <span class="pj-cursor-label" id="pjCursorLabel">[PLAY TAPE]</span>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/three.min.js" defer></script>
+  <script src="/app-router.js" defer></script>
+  <script src="/presentations-arc-deck.js" defer></script>
+</body>
+</html>

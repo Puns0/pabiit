@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Slide s13 — Conclusion (12-row interactive summary index + 24x7 SRAM motif)
+   ========================================================================== */
+
+#s13 .s13-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.65);
+  min-height: 0;
+}
+
+#s13 .slide-title {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+#s13 .s13-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+#s13 .s13-grid {
+  width: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--u) * 1.15);
+  align-items: center;
+}
+
+/* Left ~9 columns: 12 numbered rows */
+#s13 .s13-list {
+  grid-column: 1 / 10;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  column-gap: calc(var(--u) * 1.25);
+  border-top: 1px solid var(--ink);
+}
+
+/* Always 2 columns of 6 below 1500px; also use 2 columns when height/width would force shrinking below --text-body */
+@media (max-width: 2199px), (max-height: 1199px) {
+  #s13 .s13-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    border-top: 0;
+  }
+
+  #s13 .s13-row {
+    border-top: 1px solid var(--ink);
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1200px) {
+  #s13 .s13-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    column-gap: calc(var(--u) * 0.75);
+  }
+
+  #s13 .s13-row-head {
+    display: contents;
+  }
+
+  #s13 .s13-topic {
+    white-space: nowrap;
+  }
+
+  #s13 .s13-sentence {
+    grid-column: 2;
+  }
+}
+
+#s13 .s13-row {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.18);
+  padding: calc(var(--u) * 0.34) calc(var(--u) * 0.25);
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+/* In 1-column mode only bottom borders sit between rows under top border;
+   in 2-column mode rows 01 and 07 carry top borders and only 06 and 12 keep bottom borders cleanly */
+@media (max-width: 2199px), (max-height: 1199px) {
+  #s13 .s13-row {
+    border-top: 0;
+  }
+
+  #s13 .s13-row:nth-child(1),
+  #s13 .s13-row:nth-child(7) {
+    border-top: 1px solid var(--ink);
+  }
+}
+
+#s13 .s13-row:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: -3px;
+}
+
+#s13 .s13-row-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.45);
+  min-width: 0;
+  line-height: 1.1;
+}
+
+#s13 .s13-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--u) * 1.8);
+  padding: 2px calc(var(--u) * 0.28);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  line-height: 1.1;
+  transition:
+    background-color var(--dur-hover) ease,
+    color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+}
+
+#s13 .s13-topic {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+#s13 .s13-opt-tag {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px calc(var(--u) * 0.28);
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Reserved right-end hint: visibility hidden avoids layout shift on hover/focus */
+#s13 .s13-jump {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-hover) ease;
+}
+
+#s13 .s13-sentence {
+  margin: 0;
+  padding-left: calc(var(--u) * 2.25);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+#s13 .s13-row:hover .s13-num,
+#s13 .s13-row.is-hovered .s13-num,
+#s13 .s13-row:focus-visible .s13-num {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+
+#s13 .s13-row:hover .s13-jump,
+#s13 .s13-row.is-hovered .s13-jump,
+#s13 .s13-row:focus-visible .s13-jump {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Compact row spacing below 1500px so all 6 rows per column fit comfortably at 720p while staying >= 16px */
+@media (max-width: 1499px) {
+  #s13 .s13-body {
+    gap: calc(var(--u) * 0.45);
+  }
+
+  #s13 .s13-list {
+    column-gap: calc(var(--u) * 1.0);
+  }
+
+  #s13 .s13-row {
+    gap: 2px;
+    padding: calc(var(--u) * 0.24) calc(var(--u) * 0.15);
+  }
+
+  #s13 .s13-row-head {
+    gap: calc(var(--u) * 0.35);
+  }
+
+  #s13 .s13-sentence {
+    padding-left: 0;
+    line-height: 1.18;
+  }
+
+  #s13 .s13-opt-tag {
+    padding: 0 4px;
+  }
+}
+
+/* Right ~3 columns: static 24x7 pixel-matrix motif (only vermilion element at rest) */
+#s13 .s13-motif-col {
+  grid-column: 10 / 13;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#s13 .s13-motif-panel {
+  width: 100%;
+  padding: calc(var(--u) * 0.7);
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#s13 .s13-matrix-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 12);
+}
+
+/* Hidden decorative motif below 1100px */
+@media (max-width: 1099px) {
+  #s13 .s13-motif-col {
+    display: none;
+  }
+
+  #s13 .s13-list {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s13 .s13-num,
+html.reduce-motion #s13 .s13-jump {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s13 .s13-num,
+  #s13 .s13-jump {
+    transition: none;
+  }
+}

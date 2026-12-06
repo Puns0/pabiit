@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1C1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Airplane (fly to another country = cross-continent network) -->
+  <path d="M8 34L26 28L38 12L44 14L38 28L54 26L58 31L54 36L38 34L44 48L38 50L26 34L8 34Z" fill="#F2EBDC"/>
+  <path d="M12 27L16 34L12 41H8L11 34L8 27H12Z" fill="#E23D1B"/>
+  <line x1="28" y1="31" x2="48" y2="31"/>
+</svg>
