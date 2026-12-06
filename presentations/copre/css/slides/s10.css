@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Slide s10 — "Variants" (Optional slide, Fit Contract + --u scaling)
+   ========================================================================== */
+
+#s10 .s10-body {
+  gap: clamp(0.18rem, 0.48vh, 0.5rem);
+}
+
+#s10 .slide-title {
+  margin-bottom: 0;
+  line-height: 1.05;
+}
+
+#s10 .s10-stage {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.25rem, calc(var(--u) * 0.4), 0.75rem);
+  align-content: stretch;
+}
+
+/* Top row: 5 equal-width cards */
+.s10-cards-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.35rem, calc(var(--u) * 0.45), 0.8rem);
+  align-items: stretch;
+}
+
+.s10-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.18rem, calc(var(--u) * 0.25), 0.45rem);
+  padding: clamp(0.35rem, calc(var(--u) * 0.5), 0.9rem);
+  background-color: var(--paper-2);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.s10-card--interactive {
+  cursor: pointer;
+}
+
+.s10-card--interactive.is-hover {
+  border-color: var(--vermilion);
+  background-color: var(--vermilion-2);
+}
+
+.s10-card--interactive:focus-visible,
+.s10-card--quiet:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.s10-card--quiet {
+  background-color: var(--paper);
+  border-color: var(--ink-soft);
+}
+
+.s10-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+}
+
+.s10-card-tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s10-sub-tag {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.12rem);
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+.s10-card-text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, calc(var(--u) * 1.08), 1.45rem);
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+/* Bottom 12-column area */
+.s10-bottom-grid {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  align-items: stretch;
+}
+
+.s10-timing-col {
+  grid-column: 1 / span 7;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.2rem, calc(var(--u) * 0.3), 0.55rem);
+}
+
+.s10-tab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+#s10 .s10-tabs .stepper-chip {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  padding: clamp(0.16rem, calc(var(--u) * 0.22), 0.38rem) clamp(0.5rem, calc(var(--u) * 0.7), 1rem);
+  line-height: 1.15;
+  border-bottom: 3px solid transparent;
+}
+
+#s10 .s10-tabs .stepper-chip.is-preview {
+  border-bottom: 3px solid var(--vermilion);
+}
+
+.s10-fig-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  color: var(--ink-soft);
+}
+
+.s10-pic-panel {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s10-pic-wrap {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.s10-pic-wrap[hidden] {
+  display: none !important;
+}
+
+.s10-svg-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s10-timing-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Timing SVG styling */
+.s10-sig-lbl {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s10-sig-val {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s10-sig-val.is-high {
+  fill: var(--vermilion);
+}
+
+.s10-svg-soft {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s10-svg-hi {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--vermilion);
+}
+
+.s10-guide {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.s10-br-line {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 2.5;
+}
+
+.s10-br-pill {
+  fill: var(--paper-2);
+}
+
+.s10-br-txt {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--vermilion);
+}
+
+.s10-bus-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s10-bus-hi {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.5;
+}
+
+.s10-clk-wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.s10-edge-arrow {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s10-callout {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.24;
+}
+
+/* Right 5 cols: .explain */
+#s10 .s10-explain {
+  grid-column: 8 / span 5;
+  align-self: stretch;
+  justify-content: center;
+  padding: clamp(0.4rem, calc(var(--u) * 0.6), 1.05rem);
+}
+
+#s10 .s10-explain .explain-body {
+  font-size: var(--text-body);
+  line-height: 1.28;
+}
+
+#s10 .s10-explain .terms li {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  line-height: 1.2;
+}
+
+/* Compact 1280x720 / low-height tuning while keeping >= 16px floor & >= 26px at 1080p */
+@media (max-width: 1440px), (max-height: 820px) {
+  #s10 .s10-stage {
+    gap: 0.25rem;
+  }
+  .s10-card {
+    padding: 0.28rem 0.42rem;
+    gap: 0.14rem;
+  }
+  .s10-card-text {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+  .s10-callout {
+    font-size: 16px;
+    line-height: 1.18;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+  }
+  #s10 .s10-explain {
+    padding: 0.32rem 0.5rem;
+  }
+  #s10 .s10-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  #s10 .s10-explain .terms li {
+    font-size: 16px;
+    line-height: 1.16;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s10 * {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s10 * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Narrow (< 1100px): cards wrap 3 + 2, timing & explain stack */
+@media (max-width: 1099px) {
+  .s10-cards-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .s10-bottom-grid {
+    height: auto;
+    align-items: start;
+  }
+  .s10-timing-col,
+  #s10 .s10-explain {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+  .s10-pic-panel {
+    height: clamp(170px, 24vh, 260px);
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1C1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cutting board with handle hole and knife -->
+  <rect x="10" y="18" width="44" height="32" rx="4" fill="#E9E0CC"/>
+  <path d="M46 28H50C52 28 52 40 50 40H46" fill="#F2EBDC"/>
+  <circle cx="48" cy="34" r="2.5" fill="#F2EBDC"/>
+  <!-- Chef knife resting on the board -->
+  <path d="M18 39L34 23L39 28C34 35 26 40 18 39Z" fill="#F2EBDC"/>
+  <path d="M35 24L42 17L45 20L38 27" fill="#E23D1B"/>
+</svg>

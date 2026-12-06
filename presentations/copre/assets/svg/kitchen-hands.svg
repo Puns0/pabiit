@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1C1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chef's hands holding ingredients ready to work (registers) -->
+  <circle cx="32" cy="20" r="8" fill="#E23D1B"/>
+  <path d="M12 38L20 28C22 25.5 25.5 26 26.5 28.5L23 35H29C31 35 32 37.5 30 39.5L23 47H12V38Z" fill="#F2EBDC"/>
+  <path d="M52 38L44 28C42 25.5 38.5 26 37.5 28.5L41 35H35C33 35 32 37.5 34 39.5L41 47H52V38Z" fill="#F2EBDC"/>
+  <rect x="8" y="36" width="6" height="14" rx="1" fill="#E9E0CC"/>
+  <rect x="50" y="36" width="6" height="14" rx="1" fill="#E9E0CC"/>
+</svg>

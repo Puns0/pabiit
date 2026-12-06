@@ -1,0 +1,615 @@
+/* ==========================================================================
+   Slide s11 — "Applications: your device, opened up" (Fit Contract + N5/N6)
+   ========================================================================== */
+
+#s11 .s11-body {
+  position: relative;
+  display: block;
+  min-height: 0;
+}
+
+/* Dual sticky slots (top-right dedicated clearance gutter; only active tab's sticky shown) */
+#s11 .sticky-slot {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: clamp(304px, calc(var(--u) * 21.5), 400px);
+  padding: 24px 14px 12px;
+  z-index: 20;
+}
+
+#s11 .sticky-slot[hidden] {
+  display: none !important;
+}
+
+#s11 .sticky-question {
+  font-size: clamp(1.12rem, calc(var(--u) * 1.42), 1.95rem);
+  line-height: 1.15;
+}
+
+#s11 .sticky-answer {
+  font-size: clamp(1rem, calc(var(--u) * 1.12), 1.55rem);
+  line-height: 1.14;
+  margin-bottom: 0.25rem;
+}
+
+#s11 .sticky-meta {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.12rem);
+}
+
+/* Optional mini-animation inside N6 answer */
+.s11-n6-mini {
+  margin-top: 0.28rem;
+  padding-top: 0.24rem;
+  border-top: 1px dashed var(--rule-faint);
+}
+
+.s11-n6-mini svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32px;
+}
+
+@keyframes s11N6Dot {
+  0%   { transform: translateX(0px); }
+  100% { transform: translateX(132px); }
+}
+
+.s11-n6-dot {
+  animation: s11N6Dot 1.8s linear infinite;
+}
+
+/* Main content left of sticky column */
+.s11-main-wrap {
+  width: calc(100% - clamp(314px, calc(var(--u) * 22.4), 420px));
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.2rem, calc(var(--u) * 0.34), 0.65rem);
+}
+
+.s11-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: clamp(0.25rem, calc(var(--u) * 0.4), 0.7rem) calc(var(--u) * 1);
+}
+
+#s11 .slide-title {
+  margin-bottom: 0;
+  line-height: 1.05;
+  font-size: clamp(1.25rem, calc(var(--u) * 1.9), 2.75rem);
+}
+
+.s11-tabs {
+  gap: clamp(0.24rem, calc(var(--u) * 0.34), 0.55rem);
+}
+
+#s11 .s11-tabs .stepper-chip {
+  font-size: clamp(1rem, calc(var(--u) * 0.95), 1.16rem);
+  padding: clamp(0.16rem, calc(var(--u) * 0.22), 0.38rem) clamp(0.45rem, calc(var(--u) * 0.6), 0.88rem);
+  line-height: 1.15;
+}
+
+#s11 .s11-stage {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+.s11-view {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+}
+
+.s11-view[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TAB 1: YOUR DEVICE
+   ========================================================================== */
+
+.s11-grid-1 {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 6.7fr) minmax(0, 5.3fr);
+  align-items: stretch;
+}
+
+.s11-dev-panel {
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.16rem, calc(var(--u) * 0.24), 0.45rem);
+  padding: clamp(0.3rem, calc(var(--u) * 0.45), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s11-dev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.s11-dev-head .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s11-kitchen-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.s11-kitchen-btn {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  padding: clamp(0.14rem, calc(var(--u) * 0.2), 0.36rem) clamp(0.45rem, calc(var(--u) * 0.6), 0.85rem);
+}
+
+.s11-kitchen-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.s11-kitchen-note {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.14rem);
+  color: var(--ink-soft);
+}
+
+.s11-dev-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s11-device-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Laptop SVG styling */
+.s11-chassis {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.s11-pcb-trace {
+  fill: none;
+  stroke: var(--paper-3);
+  stroke-width: 3;
+}
+
+.s11-hotspot {
+  cursor: pointer;
+}
+
+.s11-hotspot:focus-visible {
+  outline: none;
+}
+
+.s11-hs-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-entrance);
+}
+
+.s11-hotspot.is-selected .s11-hs-inner {
+  transform: scale(1.06);
+}
+
+@media (hover: hover) {
+  .s11-hotspot:hover .s11-hs-inner {
+    transform: scale(1.04);
+  }
+  .s11-hotspot.is-selected:hover .s11-hs-inner {
+    transform: scale(1.08);
+  }
+}
+
+.s11-hs-box {
+  fill: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  transition: stroke 140ms ease, fill 140ms ease;
+}
+
+.s11-hotspot.is-selected .s11-hs-box,
+.s11-hotspot.is-pulse .s11-hs-box,
+.s11-hotspot:focus-visible .s11-hs-box {
+  stroke: var(--vermilion);
+  stroke-width: 3.4;
+}
+
+.s11-hotspot.is-selected .s11-hs-box {
+  fill: var(--paper);
+}
+
+.s11-sub-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.s11-cache-box {
+  fill: var(--vermilion-2);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.s11-hs-title {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s11-svg-mono {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s11-svg-soft {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s11-svg-hi {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--vermilion);
+}
+
+.s11-svg-wire {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+
+.s11-tag-sram {
+  fill: var(--vermilion);
+}
+
+.s11-tag-not {
+  fill: var(--green);
+}
+
+.s11-tag-txt {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--paper);
+}
+
+.s11-k-pill {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* Right 5 columns: Fixed-height Detail Panel + .explain */
+.s11-right-col {
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.2rem, calc(var(--u) * 0.3), 0.55rem);
+  align-content: start;
+}
+
+/* Reserved height prevents layout shift when swapping hotspot details */
+.s11-detail-panel {
+  min-height: clamp(195px, calc(var(--u) * 14), 290px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.9rem);
+  background-color: var(--paper-2);
+}
+
+@keyframes s11DetailFade {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+.s11-detail-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.18rem, calc(var(--u) * 0.25), 0.45rem);
+}
+
+.s11-detail-inner.is-swapping {
+  animation: s11DetailFade 200ms ease;
+}
+
+.s11-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.s11-detail-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, calc(var(--u) * 1.5), 2rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.s11-detail-tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s11-detail-text {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.s11-detail-extra,
+.s11-detail-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.95), 1.16rem);
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.s11-detail-extra:empty,
+.s11-detail-cap:empty {
+  display: none;
+}
+
+/* .explain (IN PLAIN WORDS on own block line) */
+#s11 .s11-explain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.16rem, calc(var(--u) * 0.24), 0.42rem);
+  padding: clamp(0.28rem, calc(var(--u) * 0.4), 0.78rem) clamp(0.42rem, calc(var(--u) * 0.55), 0.95rem);
+}
+
+#s11 .s11-explain .explain-head {
+  display: block;
+  margin-bottom: 0;
+}
+
+#s11 .s11-explain .explain-body {
+  display: block;
+  font-size: clamp(1rem, calc(var(--u) * 1.15), 1.48rem);
+  line-height: 1.2;
+}
+
+#s11 .s11-explain .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.65rem;
+  margin-top: clamp(0.16rem, calc(var(--u) * 0.24), 0.38rem);
+  padding-top: clamp(0.12rem, calc(var(--u) * 0.18), 0.3rem);
+  border-top: 1px solid var(--paper-3);
+}
+
+#s11 .s11-explain .terms li {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.14rem);
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   TAB 2: THE VIDEO BUFFER
+   ========================================================================== */
+
+.s11-buf-panel {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.25rem, calc(var(--u) * 0.38), 0.7rem);
+  padding: clamp(0.45rem, calc(var(--u) * 0.65), 1.1rem);
+  background-color: var(--paper-2);
+}
+
+.s11-buf-head .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+}
+
+.s11-buf-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s11-buf-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.s11-buf-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.s11-led {
+  fill: var(--vermilion);
+}
+
+.s11-fibre-base {
+  stroke: var(--paper-3);
+  stroke-width: 6;
+}
+
+.s11-fibre-flow {
+  stroke: var(--vermilion);
+  stroke-width: 3.5;
+  stroke-dasharray: 6 8;
+}
+
+#s11:not(.is-active) .s11-fibre-flow {
+  animation-play-state: paused !important;
+}
+
+.s11-seg-played {
+  fill: var(--ink-soft);
+}
+
+.s11-seg-buf {
+  fill: var(--vermilion);
+}
+
+.s11-seg-rem {
+  fill: var(--paper);
+}
+
+.s11-buf-foot {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, calc(var(--u) * 0.3), 0.5rem);
+}
+
+.s11-buf-cap,
+.s11-buf-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.26;
+  color: var(--ink);
+}
+
+/* Compact 1280x720 / low-height tuning */
+@media (max-width: 1440px), (max-height: 820px) {
+  .s11-main-wrap {
+    gap: 0.18rem;
+  }
+  .s11-dev-panel,
+  .s11-detail-panel {
+    padding: 0.24rem 0.42rem;
+  }
+  .s11-detail-panel {
+    min-height: 175px;
+  }
+  .s11-detail-text {
+    font-size: 16px;
+    line-height: 1.16;
+  }
+  .s11-detail-extra,
+  .s11-detail-cap {
+    font-size: 16px;
+    line-height: 1.14;
+  }
+  #s11 .s11-explain {
+    padding: 0.22rem 0.42rem;
+  }
+  #s11 .s11-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.14;
+  }
+  #s11 .s11-explain .terms {
+    margin-top: 0.12rem;
+    padding-top: 0.1rem;
+    gap: 0.06rem 0.5rem;
+  }
+  #s11 .s11-explain .terms li {
+    font-size: 16px;
+    line-height: 1.12;
+  }
+  #s11 .sticky-question {
+    font-size: 1.12rem;
+  }
+  #s11 .sticky-answer {
+    font-size: 1rem;
+    line-height: 1.14;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s11 .s11-hs-inner {
+  transform: none !important;
+  transition: none !important;
+}
+
+html.reduce-motion #s11 .s11-fibre-flow,
+html.reduce-motion #s11 .s11-n6-dot {
+  animation: none !important;
+  stroke-dasharray: none !important;
+}
+
+html.reduce-motion #s11 * {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s11 .s11-hs-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+  #s11 .s11-fibre-flow,
+  #s11 .s11-n6-dot {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+  #s11 * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Narrow / portrait (< 1100px) */
+@media (max-width: 1099px) {
+  .s11-main-wrap {
+    width: 100%;
+    height: auto;
+  }
+  #s11 .sticky-slot {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0.5rem;
+  }
+  .s11-grid-1 {
+    height: auto;
+    align-items: start;
+  }
+  .s11-dev-panel,
+  .s11-right-col {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+  .s11-dev-panel {
+    height: clamp(230px, 34vh, 360px);
+  }
+}

@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Design Tokens — Section 4 ("Datasheet / printed manual")
+   ========================================================================== */
+
+:root {
+  /* 4.1 Color tokens */
+  --paper:       #F2EBDC;   /* page background */
+  --paper-2:     #E9E0CC;   /* panels, table zebra */
+  --paper-3:     #DDD2B8;   /* pressed / disabled */
+  --ink:         #1C1A16;   /* text, lines, outlines */
+  --ink-soft:    #5B5648;   /* secondary text */
+  --rule:        #1C1A16;   /* 1.5px rules */
+  --rule-faint:  #1C1A1633; /* gridlines */
+  --vermilion:   #E23D1B;   /* primary accent: highlight, active signal, "1"/HIGH */
+  --vermilion-2: #F6C9BC;   /* tint of accent for fills */
+  --green:       #4F7A52;   /* secondary accent: OK, stored, "0"/LOW-safe, success */
+  --green-2:     #CFE0CB;
+  --sticky:      #F4D45B;   /* sticky-note yellow, used ONLY by "Behind the screen" */
+  --sticky-edge: #D9B93C;
+
+  /* 4.2 Font families (self-hosted @font-face + offline fallbacks) */
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Bahnschrift", system-ui, -apple-system, sans-serif;
+  --font-body:    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  --font-sticky:  "Caveat", "Segoe Print", "Bradley Hand", cursive;
+
+  /* 2D proportional viewport unit (16:9 baseline; at 1920x1080, 1u = 19.2px) */
+  --u: min(1vw, 1.78vh);
+
+  /* 4.2 Type scale (re-based on --u with 16px floor everywhere) */
+  --text-title:    clamp(2rem, calc(var(--u) * 4.2), 5.5rem);
+  --text-sub:      clamp(1.25rem, calc(var(--u) * 1.875), 2.5rem);
+  --text-body:     clamp(1rem, calc(var(--u) * 1.4), 1.875rem);
+  --text-mono:     clamp(1rem, calc(var(--u) * 0.95), 1.375rem);
+  --text-caption:  clamp(1rem, calc(var(--u) * 0.85), 1.125rem);
+  --text-sticky-q: clamp(1.2rem, calc(var(--u) * 1.8), 2.4rem);
+  --text-sticky-a: clamp(1.05rem, calc(var(--u) * 1.55), 2.1rem);
+
+  /* 4.3 Layout, spacing, rules, surfaces */
+  --slide-pad-y: 5vh;
+  --slide-pad-x: 6vw;
+  --grid-gap:    clamp(0.65rem, calc(var(--u) * 1.25), 1.75rem);
+  --space-1:     clamp(0.35rem, calc(var(--u) * 0.45), 0.65rem);
+  --space-2:     clamp(0.6rem, calc(var(--u) * 0.85), 1.25rem);
+  --space-3:     clamp(0.9rem, calc(var(--u) * 1.25), 1.75rem);
+  --space-4:     clamp(1.2rem, calc(var(--u) * 1.7), 2.4rem);
+  --space-5:     clamp(1.8rem, calc(var(--u) * 2.5), 3.4rem);
+
+  --border-w:    1.5px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --shadow-hero:   6px 6px 0 var(--ink);
+  --shadow-sticky: 3px 4px 0 rgba(0, 0, 0, 0.18);
+
+  /* 4.4 Motion */
+  --ease-entrance: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-linear:   linear;
+  --dur-hover:     120ms;
+  --dur-sim:       350ms;
+  --dur-entrance:  550ms;
+  --dur-flip:      350ms;
+  --stagger-step:  80ms;
+}

@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Slide s07 — "Timing: access vs cycle time" (Fit Contract + --u scaling)
+   ========================================================================== */
+
+#s07 .s07-body {
+  gap: clamp(0.16rem, 0.45vh, 0.5rem);
+}
+
+#s07 .slide-title {
+  margin-bottom: 0;
+  line-height: 1.05;
+}
+
+#s07 .s07-stage {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+#s07 .s07-grid {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* Left 5 columns: Definition cards A & B + callout rule + .explain */
+.s07-left-col {
+  grid-column: 1 / span 5;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: clamp(0.22rem, calc(var(--u) * 0.34), 0.65rem);
+  align-content: start;
+}
+
+.s07-def-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.14rem, calc(var(--u) * 0.2), 0.35rem);
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.85rem);
+  background-color: var(--paper-2);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.s07-def-card.is-lit {
+  border-color: var(--vermilion);
+  background-color: var(--vermilion-2);
+}
+
+.s07-def-head {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 1.02), 1.25rem);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.s07-def-card.is-lit .s07-def-head {
+  color: var(--vermilion);
+}
+
+.s07-def-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.26;
+  color: var(--ink);
+}
+
+.s07-rule {
+  font-size: clamp(1rem, calc(var(--u) * 1.15), 1.45rem);
+  line-height: 1.26;
+}
+
+#s07 .s07-explain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.18rem, calc(var(--u) * 0.25), 0.45rem);
+  padding: clamp(0.32rem, calc(var(--u) * 0.45), 0.85rem) clamp(0.45rem, calc(var(--u) * 0.6), 1rem);
+}
+
+#s07 .s07-explain .explain-head {
+  display: block;
+  margin-bottom: 0;
+}
+
+#s07 .s07-explain .explain-body {
+  display: block;
+  font-size: clamp(1rem, calc(var(--u) * 1.18), 1.55rem);
+  line-height: 1.24;
+}
+
+#s07 .s07-explain .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.14rem 0.8rem;
+  margin-top: clamp(0.2rem, calc(var(--u) * 0.28), 0.45rem);
+  padding-top: clamp(0.15rem, calc(var(--u) * 0.22), 0.35rem);
+  border-top: 1px solid var(--paper-3);
+}
+
+#s07 .s07-explain .terms li {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  line-height: 1.16;
+}
+
+/* Right 7 columns: Tabs + Timing Diagram + Ops table */
+.s07-right-col {
+  grid-column: 6 / span 7;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.22rem, calc(var(--u) * 0.34), 0.65rem);
+}
+
+.s07-tab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+#s07 .s07-tabs .stepper-chip {
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  padding: clamp(0.18rem, calc(var(--u) * 0.24), 0.4rem) clamp(0.55rem, calc(var(--u) * 0.75), 1.05rem);
+  line-height: 1.15;
+}
+
+.s07-fig-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  color: var(--ink-soft);
+}
+
+.s07-diag-panel {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s07-diag-wrap {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.15rem, calc(var(--u) * 0.22), 0.4rem);
+}
+
+.s07-diag-wrap[hidden] {
+  display: none !important;
+}
+
+.s07-svg-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s07-timing-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.s07-diag-note {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* Timing SVG styling */
+.s07-guide {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+.s07-sig-lbl {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s07-sig-val {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s07-sig-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s07-bus {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s07-bus-valid {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.s07-sig-wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Interactive timing brackets */
+.s07-bracket {
+  cursor: pointer;
+}
+
+.s07-bracket:focus-visible {
+  outline: none;
+}
+
+.s07-br-hit {
+  fill: transparent;
+}
+
+.s07-br-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  transition: stroke 120ms ease, stroke-width 120ms ease;
+}
+
+.s07-br-pill {
+  fill: var(--paper-2);
+  transition: fill 120ms ease;
+}
+
+.s07-br-txt {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 500;
+  fill: var(--ink);
+  transition: fill 120ms ease;
+}
+
+.s07-bracket.is-lit .s07-br-line {
+  stroke: var(--vermilion);
+  stroke-width: 3.2;
+}
+
+.s07-bracket.is-lit .s07-br-pill {
+  fill: var(--vermilion-2);
+}
+
+.s07-bracket.is-lit .s07-br-txt {
+  fill: var(--vermilion);
+}
+
+.s07-bracket:focus-visible .s07-br-hit {
+  stroke: var(--vermilion);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+/* Tooltip */
+.s07-tooltip {
+  bottom: auto;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  font-size: clamp(1rem, calc(var(--u) * 0.95), 1.15rem);
+  transition: opacity 80ms ease;
+}
+
+.s07-tooltip.is-below {
+  transform: translate(-50%, 0);
+}
+
+/* Operations per second table */
+.s07-ops-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, calc(var(--u) * 0.28), 0.5rem);
+  padding: clamp(0.32rem, calc(var(--u) * 0.45), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s07-ops-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.s07-ops-head .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s07-ops-formula {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+#s07 .s07-ops-table {
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+}
+
+#s07 .s07-ops-table th,
+#s07 .s07-ops-table td {
+  padding: clamp(0.2rem, calc(var(--u) * 0.28), 0.5rem) clamp(0.45rem, calc(var(--u) * 0.65), 0.9rem);
+}
+
+#s07 .s07-ops-table tr.is-highlight td,
+#s07 .s07-ops-table tr.is-highlight th {
+  background-color: var(--vermilion-2);
+  color: var(--ink);
+  font-weight: 700;
+  border-top: 2px solid var(--vermilion);
+  border-bottom: 2px solid var(--vermilion);
+}
+
+.s07-ex-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.08em 0.4em;
+  background-color: var(--vermilion);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  font-weight: 500;
+}
+
+/* Compact 1280x720 / low-height tuning while keeping >= 16px floor & >= 26px at 1080p */
+@media (max-width: 1440px), (max-height: 820px) {
+  .s07-left-col,
+  .s07-right-col {
+    gap: 0.22rem;
+  }
+  .s07-def-card {
+    padding: 0.26rem 0.45rem;
+    gap: 0.1rem;
+  }
+  .s07-def-body {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+  .s07-rule {
+    font-size: 16px;
+    line-height: 1.18;
+    padding-top: 0.12rem;
+    padding-bottom: 0.12rem;
+  }
+  #s07 .s07-explain {
+    padding: 0.26rem 0.45rem;
+  }
+  #s07 .s07-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+  #s07 .s07-explain .terms {
+    margin-top: 0.16rem;
+    padding-top: 0.12rem;
+    gap: 0.08rem 0.6rem;
+  }
+  #s07 .s07-explain .terms li {
+    font-size: 16px;
+    line-height: 1.14;
+  }
+  .s07-ops-panel {
+    padding: 0.2rem 0.38rem;
+    gap: 0.12rem;
+  }
+  .s07-ops-head {
+    gap: 0.2rem;
+  }
+  .s07-ops-formula {
+    font-size: 16px;
+  }
+  #s07 .s07-ops-table {
+    font-size: 16px;
+  }
+  #s07 .s07-ops-table th,
+  #s07 .s07-ops-table td {
+    padding: 0.1rem 0.22rem;
+    white-space: nowrap;
+  }
+  .s07-ex-tag {
+    margin-left: 0.16rem;
+    padding: 0.02em 0.18em;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s07 * {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s07 * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Narrow / portrait (< 1100px) */
+@media (max-width: 1099px) {
+  #s07 .s07-grid {
+    height: auto;
+    align-items: start;
+  }
+  .s07-left-col,
+  .s07-right-col {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+  .s07-left-col {
+    grid-template-rows: auto auto auto auto;
+  }
+  .s07-diag-panel {
+    height: clamp(200px, 30vh, 330px);
+  }
+}

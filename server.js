@@ -46,7 +46,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Handle telemetry/vitals endpoints gracefully
-  if (pathname.includes('/view') || pathname.includes('/vitals')) {
+  if (pathname === '/view' || pathname === '/vitals' || pathname === '/api/view' || pathname === '/api/vitals') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true }));
     return;

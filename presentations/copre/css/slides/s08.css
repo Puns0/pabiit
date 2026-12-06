@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Slide s08 — "SRAM vs DRAM" (Fit Contract + Sticky N4 + --u scaling)
+   ========================================================================== */
+
+#s08 .s08-body {
+  position: relative;
+  display: block;
+  min-height: 0;
+}
+
+/* Sticky N4 pinned in dedicated top-right margin strip */
+#s08 .sticky-slot {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: clamp(304px, calc(var(--u) * 21.5), 400px);
+  padding: 24px 14px 12px;
+  z-index: 20;
+}
+
+#s08 .sticky-question {
+  font-size: clamp(1.15rem, calc(var(--u) * 1.45), 2rem);
+  line-height: 1.15;
+}
+
+#s08 .sticky-answer {
+  font-size: clamp(1rem, calc(var(--u) * 1.16), 1.65rem);
+  line-height: 1.16;
+  margin-bottom: 0.25rem;
+}
+
+#s08 .sticky-meta {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.12rem);
+}
+
+/* Main left content reserves full top-right margin clearance for N4 */
+.s08-main-wrap {
+  width: calc(100% - clamp(314px, calc(var(--u) * 22.4), 420px));
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.2rem, calc(var(--u) * 0.35), 0.65rem);
+}
+
+.s08-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: clamp(0.3rem, calc(var(--u) * 0.45), 0.75rem) calc(var(--u) * 1);
+}
+
+#s08 .slide-title {
+  margin-bottom: 0;
+  line-height: 1.05;
+}
+
+.s08-tabs {
+  gap: clamp(0.25rem, calc(var(--u) * 0.35), 0.55rem);
+}
+
+#s08 .s08-tabs .stepper-chip {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  padding: clamp(0.16rem, calc(var(--u) * 0.22), 0.38rem) clamp(0.45rem, calc(var(--u) * 0.6), 0.88rem);
+  line-height: 1.15;
+}
+
+#s08 .s08-stage {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+.s08-view {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+}
+
+.s08-view[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TAB 1: COMPARE (7 + 5 columns)
+   ========================================================================== */
+
+.s08-grid-1 {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr);
+  align-items: stretch;
+}
+
+.s08-table-col {
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.s08-table-panel {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.18rem, calc(var(--u) * 0.28), 0.45rem);
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.9rem);
+  background-color: var(--paper-2);
+}
+
+#s08 .s08-cmp-table {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.2rem);
+}
+
+#s08 .s08-cmp-table th,
+#s08 .s08-cmp-table td {
+  padding: clamp(0.22rem, calc(var(--u) * 0.34), 0.6rem) clamp(0.35rem, calc(var(--u) * 0.55), 0.85rem);
+  line-height: 1.2;
+}
+
+#s08 .s08-cmp-table tbody tr {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+#s08 .s08-cmp-table tbody tr:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: -2px;
+}
+
+#s08 .s08-cmp-table tbody tr.is-lit,
+#s08 .s08-cmp-table tbody tr:hover,
+#s08 .s08-cmp-table tbody tr:focus-visible {
+  background-color: var(--vermilion-2);
+}
+
+#s08 .s08-cmp-table tbody tr.is-lit th,
+#s08 .s08-cmp-table tbody tr:hover th,
+#s08 .s08-cmp-table tbody tr:focus-visible th {
+  color: var(--vermilion);
+}
+
+.s08-table-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  color: var(--ink-soft);
+}
+
+/* Right 5 columns: cell drawings + .explain */
+.s08-right-col {
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.2rem, calc(var(--u) * 0.3), 0.55rem);
+}
+
+.s08-cells-panel {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.12rem, calc(var(--u) * 0.2), 0.35rem);
+  padding: clamp(0.28rem, calc(var(--u) * 0.42), 0.8rem);
+  background-color: var(--paper-2);
+}
+
+.s08-cells-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.s08-cells-head .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s08-cells-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  color: var(--ink-soft);
+}
+
+.s08-cells-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s08-cells-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Cell SVG styles inside 468x258 viewBox */
+.s08-svg-head {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s08-svg-lbl {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s08-svg-soft {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s08-svg-wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.s08-cap-plate {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.s08-area-box {
+  fill: var(--paper);
+  stroke: var(--ink-soft);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.s08-tx-box,
+.s08-inv-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.s08-holds-box {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+/* Row hover highlights on cell parts (only active part becomes vermilion) */
+.s08-cells-svg.lit-cell .s08-part-cell .s08-tx-box,
+.s08-cells-svg.lit-cell .s08-part-cell .s08-inv-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.6;
+}
+
+.s08-cells-svg.lit-cell .s08-part-cap .s08-holds-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.6;
+}
+
+.s08-cells-svg.lit-holds .s08-part-holds .s08-holds-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 2.8;
+}
+
+.s08-cells-svg.lit-area .s08-part-area .s08-area-box {
+  fill: var(--vermilion-2);
+  stroke: var(--vermilion);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+/* .explain inside Tab 1 (IN PLAIN WORDS on own block line) */
+#s08 .s08-explain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.16rem, calc(var(--u) * 0.24), 0.42rem);
+  padding: clamp(0.28rem, calc(var(--u) * 0.4), 0.78rem) clamp(0.42rem, calc(var(--u) * 0.55), 0.95rem);
+}
+
+#s08 .s08-explain .explain-head {
+  display: block;
+  margin-bottom: 0;
+}
+
+#s08 .s08-explain .explain-body {
+  display: block;
+  font-size: clamp(1rem, calc(var(--u) * 1.15), 1.48rem);
+  line-height: 1.2;
+}
+
+#s08 .s08-explain .terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.65rem;
+  margin-top: clamp(0.16rem, calc(var(--u) * 0.24), 0.38rem);
+  padding-top: clamp(0.12rem, calc(var(--u) * 0.18), 0.3rem);
+  border-top: 1px solid var(--paper-3);
+}
+
+#s08 .s08-explain .terms li {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.14rem);
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   TAB 2: DECAY RACE
+   ========================================================================== */
+
+.s08-race-layout {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.22rem, calc(var(--u) * 0.34), 0.6rem);
+}
+
+.s08-race-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: clamp(0.28rem, calc(var(--u) * 0.42), 0.75rem);
+  background-color: var(--paper-2);
+}
+
+.s08-race-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.35rem, calc(var(--u) * 0.5), 0.85rem);
+}
+
+.s08-race-btn {
+  font-size: clamp(1rem, calc(var(--u) * 0.98), 1.2rem);
+  padding: clamp(0.2rem, calc(var(--u) * 0.26), 0.44rem) clamp(0.5rem, calc(var(--u) * 0.7), 1rem);
+}
+
+.s08-refresh-sw {
+  gap: 0.4rem;
+}
+
+.s08-sw-text,
+.s08-refresh-cnt {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.s08-race-hint {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s08-race-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.s08-race-meta .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+}
+
+.s08-race-stage {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.18rem, calc(var(--u) * 0.28), 0.5rem);
+  padding: clamp(0.32rem, calc(var(--u) * 0.48), 0.85rem);
+  background-color: var(--paper-2);
+}
+
+.s08-race-fig {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s08-race-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Race SVG tokens */
+.s08-lane-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s08-r-title {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s08-r-mono {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.s08-r-soft {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.s08-r-hi-wire {
+  stroke: var(--vermilion);
+  stroke-width: 3.4;
+}
+
+.s08-r-node-hi {
+  fill: var(--vermilion);
+}
+
+.s08-bit-box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.s08-bit-box.is-high {
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+}
+
+.s08-bit-box.is-lost {
+  fill: url(#s08-lost-hatch);
+  stroke: var(--ink);
+}
+
+.s08-bit-big {
+  font-family: var(--font-mono);
+  font-size: 46px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.s08-bit-big.is-high {
+  fill: var(--paper);
+}
+
+.s08-tank-bg {
+  fill: var(--paper-2);
+}
+
+.s08-tank-fill {
+  fill: var(--vermilion);
+}
+
+.s08-tank-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.s08-thresh-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.s08-drip-stem {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+}
+
+.s08-drip-drop {
+  fill: var(--vermilion);
+}
+
+@keyframes s08DripFall {
+  0% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(8px);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+.s08-race-svg.is-running .s08-drip-drop {
+  animation: s08DripFall 1.1s linear infinite;
+}
+
+.s08-pump-box {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.s08-pump-txt {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  fill: var(--paper);
+}
+
+.s08-lost-box {
+  fill: url(#s08-lost-hatch);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.s08-lost-txt {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.s08-tbar-bg {
+  fill: var(--paper-3);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.s08-tbar-fill {
+  fill: var(--vermilion);
+}
+
+.s08-race-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.s08-race-status {
+  font-size: clamp(1rem, calc(var(--u) * 1.12), 1.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.s08-energy-note {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.95), 1.16rem);
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   TAB 3: THE COST
+   ========================================================================== */
+
+.s08-cost-panel {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.35rem, calc(var(--u) * 0.55), 0.95rem);
+  padding: clamp(0.45rem, calc(var(--u) * 0.7), 1.2rem);
+  background-color: var(--paper-2);
+}
+
+.s08-cost-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.s08-cost-head .tag {
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+}
+
+.s08-cost-approx {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.15rem);
+  color: var(--ink-soft);
+}
+
+.s08-cost-lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.18rem, calc(var(--u) * 0.28), 0.45rem);
+  padding: clamp(0.3rem, calc(var(--u) * 0.45), 0.75rem);
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.s08-cost-line {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 1.15), 1.45rem);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms var(--ease-entrance), transform 260ms var(--ease-entrance);
+}
+
+.s08-cost-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.s08-cost-line--total {
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.s08-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, calc(var(--u) * 0.45), 0.75rem);
+  padding: clamp(0.35rem, calc(var(--u) * 0.5), 0.85rem);
+  background-color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.s08-bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 40%) minmax(0, 1fr) clamp(56px, calc(var(--u) * 4), 84px);
+  align-items: center;
+  gap: clamp(0.4rem, calc(var(--u) * 0.6), 1rem);
+}
+
+.s08-bar-lbl {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.s08-bar-track {
+  position: relative;
+  height: clamp(24px, calc(var(--u) * 1.7), 34px);
+  background-color: var(--paper-2);
+  border: 1px solid var(--paper-3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+}
+
+.s08-bar-fill {
+  height: 100%;
+  background-color: var(--ink);
+  border-radius: var(--radius-sm);
+  transition: width 550ms var(--ease-entrance);
+}
+
+.s08-bar-fill.is-sram {
+  background-color: var(--vermilion);
+}
+
+.s08-bar-val {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.96), 1.18rem);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.s08-axis-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 40%) minmax(0, 1fr) clamp(56px, calc(var(--u) * 4), 84px);
+  gap: clamp(0.4rem, calc(var(--u) * 0.6), 1rem);
+}
+
+.s08-axis-ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.94), 1.12rem);
+  color: var(--ink-soft);
+  border-top: 1.5px solid var(--ink);
+  padding-top: 0.2rem;
+}
+
+.s08-cost-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.s08-cost-cap {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, calc(var(--u) * 0.95), 1.16rem);
+  color: var(--ink-soft);
+}
+
+.s08-cost-lead {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Compact 1280x720 / low-height tuning while keeping >= 16px floor & >= 26px at 1080p */
+@media (max-width: 1440px),
+(max-height: 820px) {
+  .s08-main-wrap {
+    gap: 0.2rem;
+  }
+
+  .s08-table-panel {
+    padding: 0.26rem 0.4rem;
+    gap: 0.14rem;
+  }
+
+  #s08 .s08-cmp-table {
+    font-size: 16px;
+  }
+
+  #s08 .s08-cmp-table th,
+  #s08 .s08-cmp-table td {
+    padding: 0.18rem 0.34rem;
+    line-height: 1.16;
+  }
+
+  .s08-cells-panel {
+    padding: 0.22rem 0.38rem;
+  }
+
+  #s08 .s08-explain {
+    padding: 0.22rem 0.38rem;
+  }
+
+  #s08 .s08-explain .explain-body {
+    font-size: 16px;
+    line-height: 1.14;
+  }
+
+  #s08 .s08-explain .terms {
+    margin-top: 0.12rem;
+    padding-top: 0.1rem;
+    gap: 0.06rem 0.5rem;
+  }
+
+  #s08 .s08-explain .terms li {
+    font-size: 16px;
+    line-height: 1.12;
+  }
+
+  .s08-cost-panel {
+    padding: 0.3rem 0.5rem;
+    gap: 0.25rem;
+  }
+
+  .s08-cost-lines,
+  .s08-chart-wrap {
+    padding: 0.26rem 0.45rem;
+    gap: 0.2rem;
+  }
+
+  #s08 .sticky-question {
+    font-size: 1.15rem;
+  }
+
+  #s08 .sticky-answer {
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+}
+
+/* Reduced motion */
+html.reduce-motion #s08 .s08-race-svg.is-running .s08-drip-drop {
+  animation: none !important;
+}
+
+html.reduce-motion #s08 * {
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s08 .s08-race-svg.is-running .s08-drip-drop {
+    animation: none !important;
+  }
+
+  #s08 * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Narrow / portrait (< 1100px) */
+@media (max-width: 1099px) {
+  .s08-main-wrap {
+    width: 100%;
+    height: auto;
+  }
+
+  #s08 .sticky-slot {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0.5rem;
+  }
+
+  .s08-grid-1 {
+    height: auto;
+    align-items: start;
+  }
+
+  .s08-table-col,
+  .s08-right-col {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+
+  .s08-cells-panel {
+    height: clamp(190px, 28vh, 300px);
+  }
+}
