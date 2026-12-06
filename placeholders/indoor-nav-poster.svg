@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="1150" viewBox="0 0 762 1150">
+  <defs>
+    <!-- Grid pattern for circuit-board background -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.08"/>
+    </pattern>
+    <!-- Circuit trace accents -->
+    <pattern id="traces" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M 0 60 L 30 60 30 30 60 30" fill="none" stroke="#00ccff" stroke-width="0.8" opacity="0.12"/>
+      <path d="M 60 120 L 60 90 90 90 90 60 120 60" fill="none" stroke="#00ccff" stroke-width="0.8" opacity="0.1"/>
+      <circle cx="30" cy="30" r="2.5" fill="#00ccff" opacity="0.2"/>
+      <circle cx="90" cy="90" r="2.5" fill="#00ccff" opacity="0.2"/>
+      <circle cx="60" cy="60" r="2" fill="#00ccff" opacity="0.15"/>
+    </pattern>
+    <!-- Radial glow behind the icon -->
+    <radialGradient id="glow" cx="50%" cy="46%" r="35%">
+      <stop offset="0%" stop-color="#00ccff" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#0055ff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00ccff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="762" height="1150" fill="#090a0f"/>
+
+  <!-- Grid overlay -->
+  <rect width="762" height="1150" fill="url(#grid)"/>
+  <rect width="762" height="1150" fill="url(#traces)"/>
+
+  <!-- Radial glow -->
+  <ellipse cx="381" cy="480" rx="340" ry="280" fill="url(#glow)"/>
+
+  <!-- Subtle Top Badge -->
+  <g transform="translate(381, 160)" opacity="0.7">
+    <rect x="-80" y="-14" width="160" height="28" rx="14" fill="none" stroke="#00ccff" stroke-width="1.2" opacity="0.4"/>
+    <text x="0" y="5" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="700" fill="#00ccff" letter-spacing="3">[TAPE 07 • 2026]</text>
+  </g>
+
+  <!-- Navigation Pin Icon (Compact, centered above title) -->
+  <g transform="translate(381, 330)" opacity="0.95">
+    <path d="M 0 -70 C -42 -70 -62 -42 -62 -14 C -62 28 0 84 0 84 C 0 84 62 28 62 -14 C 62 -42 42 -70 0 -70 Z"
+          fill="none" stroke="#00ccff" stroke-width="2.5" opacity="0.6"/>
+    <circle cx="0" cy="-14" r="22" fill="none" stroke="#00ccff" stroke-width="2" opacity="0.7"/>
+    <circle cx="0" cy="-14" r="6" fill="#00ccff" opacity="0.9"/>
+    <!-- Signal arcs -->
+    <path d="M -40 -55 A 50 50 0 0 1 40 -55" fill="none" stroke="#00ccff" stroke-width="1.5" opacity="0.3"/>
+    <path d="M -54 -65 A 68 68 0 0 1 54 -65" fill="none" stroke="#00ccff" stroke-width="1" opacity="0.2"/>
+  </g>
+
+  <!-- PROMINENT CENTERED TITLE (Guaranteed visible in VHS tape window) -->
+  <text x="381" y="490" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="82" fill="#ffffff" letter-spacing="8">INDOOR NAV</text>
+
+  <!-- Cyan accent underline rule -->
+  <line x1="220" y1="520" x2="542" y2="520" stroke="#00ccff" stroke-width="3" opacity="0.7"/>
+
+  <!-- Subtitle Tagline -->
+  <text x="381" y="560" text-anchor="middle" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-weight="600" font-size="19" fill="#00ccff" letter-spacing="5">WAYFINDING REIMAGINED</text>
+  <text x="381" y="590" text-anchor="middle" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-weight="400" font-size="14" fill="#8899aa" letter-spacing="3">CAMPUS SPATIAL NAVIGATION</text>
+
+  <!-- Floor plan topology hint lines (Bottom Section) -->
+  <g opacity="0.12" stroke="#00ccff" stroke-width="1" fill="none" transform="translate(0, 40)">
+    <rect x="200" y="660" width="160" height="90" rx="4"/>
+    <rect x="400" y="660" width="160" height="90" rx="4"/>
+    <rect x="200" y="780" width="360" height="80" rx="4"/>
+    <line x1="360" y1="660" x2="360" y2="750"/>
+    <path d="M 280 705 L 480 705 L 480 820" stroke="#00ccff" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"/>
+  </g>
+
+  <!-- Bottom Details -->
+  <text x="381" y="1030" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" fill="#556677" letter-spacing="4">SJB INSTITUTE OF TECHNOLOGY</text>
+
+  <!-- Outer Border Frame -->
+  <rect x="24" y="24" width="714" height="1102" rx="6" fill="none" stroke="#00ccff" stroke-width="1" opacity="0.15"/>
+</svg>

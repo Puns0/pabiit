@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work Page 06 — PABIT</title>
+  <meta name="description" content="Client Work — Archive 06" />
+
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/24l721ux8dkx7.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>try{sessionStorage.setItem("navSeen","1")}catch(e){}window.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var href=a.getAttribute("href");if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("http")||href.startsWith("tel:")||a.target==="_blank"||a.hasAttribute("download"))return;try{sessionStorage.setItem("navSeen","1")}catch(err){}if(href===window.location.pathname){e.preventDefault();return;}e.stopPropagation();e.stopImmediatePropagation();},true);</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+  <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
+
+  <style>
+    .work-page-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: calc(90px + var(--pad-y)) var(--margin) calc(60px + var(--pad-y));
+      z-index: 10;
+      pointer-events: auto;
+    }
+
+    .work-page-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 640px;
+      background: rgba(18, 18, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px / 10px;
+      padding: 36px 42px;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+    }
+
+    .work-page-badge {
+      font-family: var(--font-mono), 'PP Neue Montreal Mono', monospace;
+      font-size: var(--type-s, 12px);
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .work-page-title {
+      font-family: var(--font-display), 'Advercase', Georgia, serif;
+      font-size: clamp(34px, 5vw, 64px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+    }
+
+    .work-page-desc {
+      font-family: var(--font-mono), 'PP Neue Montreal Mono', monospace;
+      font-size: var(--type, 14px);
+      color: rgba(236, 233, 225, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .work-page-status {
+      font-family: var(--font-mono), 'PP Neue Montreal Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #ff9944;
+      border: 1px dashed rgba(255, 153, 68, 0.4);
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .work-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-family: var(--font-mono), 'PP Neue Montreal Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(236, 233, 225, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .work-back-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body class="neuemontreal_705b3d90-module__U6r8ya__variable mono_1ff2e079-module__Y1-KXq__variable display_877b2927-module__pMBHAq__variable bit_76cc551e-module__fPAsiq__variable">
+  <script>try{if(localStorage.getItem("bw")==="1")document.documentElement.classList.add("bw")}catch(e){}</script>
+
+  <div class="tv">
+    <main class="vhs">
+      <!-- CRT Overlay -->
+      <div class="vhs-crt" aria-hidden="true">
+        <canvas class="vhs-crt-lines" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"><div class="grain-layer"></div></div>
+        <div class="vhs-crt-roll"></div>
+      </div>
+
+      <!-- Retro Header -->
+      <header class="vhs-head" data-tape-top="true" style="--source-ch:9;--first-ch:7">
+        <a class="vhs-logo" href="/" aria-label="PABIT — home">
+          <span class="vhs-logo-mark">
+            <span class="vhs-logo-i is-in">
+              <picture>
+                <source media="(max-width: 700px)" srcSet="/brand/pabit-logo.svg" width="210" height="64"/>
+                <img src="/brand/pabit-logo.svg" width="210" height="64" alt="PABIT — home"/>
+              </picture>
+            </span>
+          </span>
+          <img class="vhs-logo-rule" src="/brand/logo-rule.svg" width="210" height="1" alt=""/>
+        </a>
+
+        <span class="rv vhs-counter"><span class="rv-i rv-in"><span class="vhs-live-counter">00:00:00</span></span></span>
+        <span class="rv vhs-home"><span class="rv-i rv-in"><a href="/">Home</a></span></span>
+
+        <nav class="vhs-nav">
+          <span class="rv"><span class="rv-i rv-in"><a href="/future-page-1">Projects</a></span></span>
+          <span class="rv vhs-nav-about"><span class="rv-i rv-in"><a href="/profile">Profile</a></span></span>
+          <span class="rv vhs-nav-gallery"><span class="rv-i rv-in"><a href="/news-watch">News Watch</a></span></span>
+          <span class="rv"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev">Contact</a></span></span>
+        </nav>
+      </header>
+
+      <!-- Main Project Case Study Shell -->
+      <section class="work-page-container" aria-label="Work Page 06">
+        <div class="work-page-box">
+          <p class="work-page-badge">[TAPE 06 // ARCHIVE]</p>
+          <span class="work-page-status">Monograph Case Study In Production</span>
+          <h1 class="work-page-title">Work Page 06</h1>
+          <p class="work-page-desc">Client Work — Archive 06. The monograph documentation, interactive reels, and design system breakdowns for this project are currently being prepared.</p>
+          <a href="/future-page-1" class="work-back-btn">← Return to Projects Deck</a>
+        </div>
+      </section>
+
+      <!-- Retro Footer -->
+      <footer class="vhs-foot" style="--source-ch:9;--first-ch:7">
+        <span class="rv"><span class="rv-i rv-in"><span class="vhs-live-clock">00:00</span><span class="vhs-tz vhs-live-tz"> SAST</span></span></span>
+        <span class="rv vhs-bw"><span class="rv-i rv-in"><button type="button" role="switch" aria-checked="false" class="vhs-bw-toggle">B&amp;W <span aria-hidden="true">[OFF]</span></button></span></span>
+        <span class="rv vhs-source"><span class="rv-i rv-in"><span class="vhs-source-label">Source: PC / Windows</span></span></span>
+        <span class="rv vhs-email"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev" aria-live="polite">Email</a></span></span>
+      </footer>
+    </main>
+    <div class="tv-glass" aria-hidden="true"></div>
+  </div>
+
+  <script src="/app-router.js"></script>
+</body>
+</html>

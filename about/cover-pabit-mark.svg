@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="66.4559" height="19.6479" viewBox="0 0 66.4559 19.6479" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 13872" style="mix-blend-mode:luminosity">
+<g id="Vector">
+<path d="M5.03686 0H26.425L24.5763 5.34376H3.33362L5.03686 0Z" fill="url(#paint0_linear_0_4)"/>
+<path d="M3.33539 5.75911H24.7235L22.8748 11.1029H1.63215L3.33539 5.75911Z" fill="url(#paint1_linear_0_4)"/>
+<path d="M1.70325 11.595H23.0914L21.2427 16.9388H1.01902e-05L1.70325 11.595Z" fill="url(#paint2_linear_0_4)"/>
+<text x="27" y="14" fill="#F6F5EE" font-family="'display', 'PP Neue Montreal Mono', monospace, sans-serif" font-weight="700" font-size="12" letter-spacing="0.08em">PABIT</text>
+</g>
+<line id="Line 10" y1="19.07" x2="66.4559" y2="19.07" stroke="white" stroke-opacity="0.5" stroke-width="1.15575"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="2.90697e-05" y1="14.2668" x2="33.0673" y2="14.2668" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0094BA"/>
+<stop offset="0.5" stop-color="#FCE71C"/>
+<stop offset="1" stop-color="#FA6425"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="2.90697e-05" y1="14.2668" x2="33.0673" y2="14.2668" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0094BA"/>
+<stop offset="0.5" stop-color="#FCE71C"/>
+<stop offset="1" stop-color="#FA6425"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_4" x1="2.90697e-05" y1="14.2668" x2="33.0673" y2="14.2668" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0094BA"/>
+<stop offset="0.5" stop-color="#FCE71C"/>
+<stop offset="1" stop-color="#FA6425"/>
+</linearGradient>
+</defs>
+</svg>
