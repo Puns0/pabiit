@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="pabit-main-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="15 35 1090 340" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <filter id="pabit-glow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <linearGradient id="band-grad-0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#00FF88"/></linearGradient>
+  <linearGradient id="band-grad-1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00FF88"/><stop offset="100%" stop-color="#FACC15"/></linearGradient>
+  <linearGradient id="band-grad-2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FACC15"/><stop offset="100%" stop-color="#FB923C"/></linearGradient>
+  <linearGradient id="band-grad-3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#FF2A55"/></linearGradient>
+  <linearGradient id="band-grad-4" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF2A55"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+  <linearGradient id="band-grad-5" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#9333EA"/></linearGradient>
+  <linearGradient id="band-grad-6" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient>
+</defs>
+<g transform="skewX(-6)" filter="url(#pabit-glow)">
+  <path d="M 75 199.5 L 162.5 350 L 250 240 L 337.5 350 L 425 199.5" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="miter"/>
+  <g transform="rotate(-14, 250, 150)">
+    <rect x="250" y="60" width="16" height="15" fill="url(#band-grad-0)" rx="3"/>
+    <rect x="189" y="83" width="121" height="15" fill="url(#band-grad-1)" rx="3"/>
+    <rect x="171" y="106" width="158" height="15" fill="url(#band-grad-2)" rx="3"/>
+    <rect x="162" y="129" width="176" height="15" fill="url(#band-grad-3)" rx="3"/>
+    <rect x="159" y="151" width="182" height="15" fill="url(#band-grad-4)" rx="3"/>
+    <rect x="162" y="174" width="176" height="15" fill="url(#band-grad-5)" rx="3"/>
+    <rect x="172" y="197" width="156" height="15" fill="url(#band-grad-6)" rx="3"/>
+    <line x1="112" y1="150" x2="388" y2="150" stroke="#FFFFFF" stroke-width="13"/>
+    <path d="M 411 150 L 388 137.35 L 394.9 150 L 388 162.65 Z" fill="#FFFFFF"/>
+    <circle cx="250" cy="150" r="15" fill="#FFFFFF"/>
+  </g>
+</g>
+<g transform="skewX(-6)">
+  <text x="465" y="242" font-family="'Inter', 'Montserrat', 'Arial Black', sans-serif" font-size="172" font-weight="900" letter-spacing="14" fill="#FFFFFF" opacity="0.96">PABIT</text>
+</g>
+</svg>

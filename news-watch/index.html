@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News Watch — PABIT</title>
+  <meta name="description" content="Interactive 3D News Watch wireframe globe broadcasting editorial works and project reels by PABIT." />
+  <link rel="preload" href="/assets/vendor/three.min.js" as="script" />
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/24l721ux8dkx7.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>try{sessionStorage.setItem("navSeen","1")}catch(e){}window.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var href=a.getAttribute("href");if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("http")||href.startsWith("tel:")||a.target==="_blank"||a.hasAttribute("download"))return;try{sessionStorage.setItem("navSeen","1")}catch(err){}if(href===window.location.pathname){e.preventDefault();return;}e.stopPropagation();e.stopImmediatePropagation();},true);</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+  <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
+
+  <style>
+    /* News Watch Specific Styling */
+    .nw-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #globeCanvasContainer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #globeCanvasContainer.is-ready {
+      opacity: 1;
+    }
+
+    #globeCanvasContainer:active {
+      cursor: grabbing;
+    }
+
+    /* Retro CRT HUD Overlay */
+    .nw-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(90px + var(--pad-y)) var(--margin) calc(48px + var(--pad-y));
+      font-size: var(--type-s);
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nw-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .nw-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ff3131;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .nw-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3131;
+      box-shadow: 0 0 10px #ff3131;
+      animation: 1.2s ease-in-out infinite pulse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    .nw-hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+    }
+
+    .nw-controls-tip {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nw-controls-tip span {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 3px 8px;
+      border-radius: 2px;
+      color: #ece9e1;
+    }
+
+    @media (max-width: 700px) {
+      .nw-hud {
+        padding-top: calc(70px + var(--pad-y));
+        padding-bottom: calc(60px + var(--pad-y));
+      }
+      .nw-controls-tip span:not(:first-child) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="neuemontreal_705b3d90-module__U6r8ya__variable mono_1ff2e079-module__Y1-KXq__variable display_877b2927-module__pMBHAq__variable bit_76cc551e-module__fPAsiq__variable">
+  <script>try{if(localStorage.getItem("bw")==="1")document.documentElement.classList.add("bw")}catch(e){}</script>
+
+  <div class="tv">
+    <main class="vhs">
+      <!-- CRT Overlay -->
+      <div class="vhs-crt" aria-hidden="true">
+        <canvas class="vhs-crt-lines" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"><div class="grain-layer"></div></div>
+        <div class="vhs-crt-roll"></div>
+      </div>
+
+      <!-- Retro Header -->
+      <header class="vhs-head" data-tape-top="true" style="--source-ch:9;--first-ch:7">
+        <a class="vhs-logo" href="/" aria-label="PABIT — home">
+          <span class="vhs-logo-mark">
+            <span class="vhs-logo-i is-in">
+              <picture>
+                <source media="(max-width: 700px)" srcSet="/brand/pabit-logo.svg" width="210" height="64"/>
+                <img src="/brand/pabit-logo.svg" width="210" height="64" alt="PABIT — home"/>
+              </picture>
+            </span>
+          </span>
+          <img class="vhs-logo-rule" src="/brand/logo-rule.svg" width="210" height="1" alt=""/>
+        </a>
+
+        <span class="rv vhs-counter"><span class="rv-i rv-in"><span class="vhs-live-counter">00:00:00</span></span></span>
+        <span class="rv vhs-home"><span class="rv-i rv-in"><a href="/">Home</a></span></span>
+
+        <nav class="vhs-nav">
+          <span class="rv vhs-nav-about"><span class="rv-i rv-in"><a href="/profile">Profile</a></span></span>
+          <span class="rv vhs-nav-gallery"><span class="rv-i rv-in"><a href="/news-watch" aria-current="page">News Watch</a></span></span>
+          <span class="rv"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev">Contact</a></span></span>
+        </nav>
+      </header>
+
+      <!-- News Watch Main 3D Stage -->
+      <section class="nw-stage" aria-label="3D News Watch Globe Showcase">
+        <!-- Three.js Canvas Container -->
+        <div id="globeCanvasContainer"></div>
+
+        <!-- Authentic Bottom News Ticker -->
+        <div class="nw-ticker" aria-hidden="true">
+          <div class="nw-ticker-track">
+            <div class="nw-ticker-run">
+              <span>$40 MILLION SERIES A</span>
+              <span>•</span>
+              <span>DEPTHFIRST RAISED $80 MILLION SERIES B</span>
+              <span>•</span>
+              <span>REMYSHOOTS WINS CSSDA SPECIAL KUDOS / BEST UI DESIGN / BEST INNOVATION / BEST UX DESIGN</span>
+              <span>•</span>
+              <span>RUMOR SECURES $3M CLIENT INVESTMENT</span>
+              <span>•</span>
+              <span>MAKEREIGN ACADEMY 3D SPATIAL CAMPUS LAUNCH</span>
+              <span>•</span>
+            </div>
+            <div class="nw-ticker-run" aria-hidden="true">
+              <span>$40 MILLION SERIES A</span>
+              <span>•</span>
+              <span>DEPTHFIRST RAISED $80 MILLION SERIES B</span>
+              <span>•</span>
+              <span>REMYSHOOTS WINS CSSDA SPECIAL KUDOS / BEST UI DESIGN / BEST INNOVATION / BEST UX DESIGN</span>
+              <span>•</span>
+              <span>RUMOR SECURES $3M CLIENT INVESTMENT</span>
+              <span>•</span>
+              <span>MAKEREIGN ACADEMY 3D SPATIAL CAMPUS LAUNCH</span>
+              <span>•</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fullscreen Lightbox Zoom Modal -->
+      <div id="pjZoom" class="pj-zoom" aria-hidden="true" role="dialog" aria-modal="true" aria-label="News Showcase Zoom" style="display:none;">
+        <div class="pj-zoom-stage">
+          <button type="button" class="pj-zoom-shot" data-caption="[Close]" aria-label="Close Preview">
+            <img id="zoomImg" src="" alt="News Showcase Zoom" style="width:100%;height:100%;object-fit:contain;display:block;" />
+            <video id="zoomVideo" src="" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;display:none;"></video>
+          </button>
+        </div>
+        <button type="button" id="zoomClose" class="pj-zoom-close" aria-label="Close Fullscreen">CLOSE [X]</button>
+        <button type="button" id="zoomPrev" class="pj-zoom-arrow is-prev" aria-label="Previous Image">
+          <img src="/brand/arrow-next.svg" width="17" height="23" alt="" />
+        </button>
+        <button type="button" id="zoomNext" class="pj-zoom-arrow is-next" aria-label="Next Image">
+          <img src="/brand/arrow-next.svg" width="17" height="23" alt="" />
+        </button>
+      </div>
+
+      <!-- Retro Footer -->
+      <footer class="vhs-foot" style="--source-ch:9;--first-ch:7">
+        <span class="rv"><span class="rv-i rv-in"><span class="vhs-live-clock">00:00</span><span class="vhs-live-tz"> SAST</span></span></span>
+        <span class="rv vhs-bw"><span class="rv-i rv-in"><button type="button" role="switch" aria-checked="false" class="vhs-bw-toggle">B&amp;W <span>[OFF]</span></button></span></span>
+        <span class="rv vhs-source"><span class="rv-i rv-in"><span class="vhs-source-label">Source: PC</span></span></span>
+        <span class="rv vhs-email"><span class="rv-i rv-in"><a href="mailto:hello@pabit.dev" aria-live="polite">Email</a></span></span>
+      </footer>
+
+      <!-- News Watch Cursor Caption -->
+      <p id="nwCursorCaption" class="nw-cursor-caption" aria-hidden="true"><span id="nwCursorText" class="nw-cursor-caption-i"></span></p>
+    </main>
+
+    <!-- CRT TV Glass Overlay -->
+    <div class="tv-glass" aria-hidden="true"></div>
+  </div>
+
+  <script src="/assets/vendor/three.min.js" defer></script>
+  <script src="/projects-data.js" defer></script>
+  <script src="/app-router.js" defer></script>
+  <script src="/news-watch-globe.js" defer></script>
+</body>
+</html>

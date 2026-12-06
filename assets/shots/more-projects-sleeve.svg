@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="1150" viewBox="0 0 762 1150">
+  <defs>
+    <radialGradient id="bgGlowVert" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#141c2b" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#0a0e17" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#05070a" stop-opacity="1"/>
+    </radialGradient>
+
+    <!-- Grid pattern -->
+    <pattern id="cyanGridVert" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00e5ff" stroke-width="0.6" opacity="0.08"/>
+      <circle cx="0" cy="0" r="1.2" fill="#00e5ff" opacity="0.15"/>
+    </pattern>
+
+    <linearGradient id="cyanLineVert" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#00e5ff" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#00e5ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="boxGlowVert" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0055ff" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep space CRT dark background -->
+  <rect width="762" height="1150" fill="url(#bgGlowVert)"/>
+  <rect width="762" height="1150" fill="url(#cyanGridVert)"/>
+
+  <!-- Outer HUD boundary / tape viewport safety marks -->
+  <rect x="36" y="36" width="690" height="1078" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Corner Reticles -->
+  <path d="M 36 80 L 36 36 L 80 36" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.7"/>
+  <path d="M 726 80 L 726 36 L 682 36" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.7"/>
+  <path d="M 36 1070 L 36 1114 L 80 1114" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.7"/>
+  <path d="M 726 1070 L 726 1114 L 682 1114" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- Top Classification Tape Header -->
+  <g transform="translate(60, 90)">
+    <rect x="0" y="0" width="110" height="24" fill="#00e5ff" opacity="0.15"/>
+    <rect x="0" y="0" width="110" height="24" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.6"/>
+    <text x="55" y="16" text-anchor="middle" font-family="'Courier New', monospace" font-size="11" font-weight="700" fill="#00e5ff" letter-spacing="2">[TAPE 02]</text>
+
+    <text x="130" y="16" font-family="'Courier New', monospace" font-size="11" fill="#ece9e1" letter-spacing="3" opacity="0.8">PABIT ARCHIVE // QUEUED</text>
+  </g>
+
+  <!-- Horizontal Divider -->
+  <line x1="60" y1="126" x2="702" y2="126" stroke="url(#cyanLineVert)" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Central Visual Container / Retro Terminal Box -->
+  <g transform="translate(60, 160)">
+    <!-- Terminal Background Card -->
+    <rect x="0" y="0" width="642" height="780" rx="8" fill="#060911" opacity="0.75"/>
+    <rect x="0" y="0" width="642" height="780" rx="8" fill="url(#boxGlowVert)"/>
+    <rect x="0" y="0" width="642" height="780" rx="8" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.35"/>
+
+    <!-- Subtle radar/scanner circles in background -->
+    <circle cx="321" cy="390" r="220" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="4 8" opacity="0.15"/>
+    <circle cx="321" cy="390" r="140" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.12"/>
+    <circle cx="321" cy="390" r="70" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="2 6" opacity="0.2"/>
+
+    <!-- Status pill above title -->
+    <g transform="translate(321, 160)">
+      <rect x="-120" y="-16" width="240" height="32" rx="16" fill="#000000" opacity="0.6"/>
+      <rect x="-120" y="-16" width="240" height="32" rx="16" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.8"/>
+      <circle cx="-95" cy="0" r="4.5" fill="#00e5ff"/>
+      <text x="-75" y="4" font-family="'Courier New', monospace" font-size="11.5" font-weight="700" fill="#00e5ff" letter-spacing="2.5">WORK IN PROGRESS</text>
+    </g>
+
+    <!-- Main Glitch/Cinematic Typography -->
+    <text x="323" y="303" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="900" fill="#00e5ff" letter-spacing="3" opacity="0.35">MORE PROJECTS</text>
+    <text x="323" y="373" text-anchor="middle" font-family="Georgia, serif" font-size="50" font-weight="900" fill="#00e5ff" letter-spacing="4" opacity="0.35">COMING SOON</text>
+
+    <text x="321" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="900" fill="#ffffff" letter-spacing="3">MORE PROJECTS</text>
+    <text x="321" y="370" text-anchor="middle" font-family="Georgia, serif" font-size="50" font-weight="900" fill="#00e5ff" letter-spacing="4">COMING SOON</text>
+
+    <!-- Underline decorative neon bars -->
+    <line x1="120" y1="410" x2="522" y2="410" stroke="url(#cyanLineVert)" stroke-width="2"/>
+
+    <!-- Subtitle descriptor -->
+    <text x="321" y="465" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" fill="#ece9e1" letter-spacing="2" opacity="0.9">NEW CASE STUDIES &amp; BUILDS</text>
+    <text x="321" y="490" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" fill="#00e5ff" letter-spacing="2" opacity="0.75">BEING INDEXED &amp; PREPARED</text>
+
+    <!-- Terminal Output Bracket Details -->
+    <g transform="translate(45, 545)">
+      <rect x="0" y="0" width="552" height="150" fill="#030509" opacity="0.8"/>
+      <rect x="0" y="0" width="552" height="150" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.15"/>
+      <text x="24" y="36" font-family="'Courier New', monospace" font-size="11" fill="#00e5ff" letter-spacing="1.2">&gt; STATUS: ARCHIVING IN PROGRESS</text>
+      <text x="24" y="66" font-family="'Courier New', monospace" font-size="11" fill="#ece9e1" opacity="0.85" letter-spacing="1">&gt; SCREENSHOTS &amp; METRICS BEING GATHERED</text>
+      <text x="24" y="96" font-family="'Courier New', monospace" font-size="11" fill="#ece9e1" opacity="0.7" letter-spacing="1">&gt; DETAILED WRITEUPS COMING SOON</text>
+      <text x="24" y="126" font-family="'Courier New', monospace" font-size="11" fill="#00e5ff" opacity="0.6" letter-spacing="1">&gt; CHECK BACK FOR NEXT TAPE REEL</text>
+    </g>
+  </g>
+
+  <!-- Bottom Tape Footer -->
+  <g transform="translate(60, 990)">
+    <line x1="0" y1="0" x2="642" y2="0" stroke="url(#cyanLineVert)" stroke-width="1" opacity="0.5"/>
+    <text x="0" y="32" font-family="'Courier New', monospace" font-size="11" fill="#ece9e1" opacity="0.6" letter-spacing="2">HI-FI STEREO • SP SPEED</text>
+    <text x="642" y="32" text-anchor="end" font-family="'Courier New', monospace" font-size="11" fill="#00e5ff" opacity="0.8" letter-spacing="2">PABIT STUDIO // 2026</text>
+  </g>
+</svg>
+
