@@ -29,14 +29,84 @@
   <div id="aria-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <main id="deck">
-    <!-- s00: Cover (no header strip, footer only) -->
-    <section class="slide slide--cover" id="s00" data-title="Cover" data-speaker-cues="">
+    <!-- s00: Cover (Official College Title Slide) -->
+    <section class="slide slide--cover" id="s00" data-title="Cover" data-speaker-cues="Title slide: SJB Institute of Technology, Department of Computer Science and Engineering. Presentation on Static Memory (SRAM), Computer Organization and Architecture. Presented by Puneet Gangur (1JB25CS133), submitted to Mrs. Anusha, Assistant Professor, Department of CSE.">
       <div class="slide-body">
-        <h1 class="slide-title">Cover</h1>
-        <div class="slide-stage">
-          <div class="slide-placeholder">
-            <p class="slide-placeholder-text">COVER — CONTENT GOES HERE</p>
+        <div class="s00-template-frame">
+
+          <!-- Top Institutional Header with 4 Corner Avatars -->
+          <header class="s01-top-header">
+            <!-- Left Founders (Top: founder-1, Bottom: founder-3) -->
+            <div class="s01-avatars-col left">
+              <div class="s01-avatar-wrap">
+                <img src="founder_images/founder-1.jpg" alt="His Holiness Jagadguru Sri Sri Sri Dr. Balagangadharanatha Mahaswamiji" class="s01-avatar">
+              </div>
+              <div class="s01-avatar-wrap">
+                <img src="founder_images/founder-3.webp" alt="Founder" class="s01-avatar">
+              </div>
+            </div>
+
+            <!-- Center Institution Crest & Details -->
+            <div class="s01-inst-center">
+              <div class="s01-invocation">|| Jai Sri Gurudev ||</div>
+              <div class="s01-trust-name">Sri Adichunchanagiri Shikshana Trust&reg;</div>
+              <h1 class="s01-inst-title">SJB INSTITUTE OF TECHNOLOGY</h1>
+              <div class="s01-inst-affil">(An Autonomous Institution Affiliated to Visvesvaraya Technological University, Belagavi &amp; Approved by AICTE, New Delhi.)</div>
+              <div class="s01-inst-naac">Accredited with NAAC &lsquo;A+&rsquo; grade</div>
+              <div class="s01-inst-address">No. 67, BGS Health &amp; Education City, Dr. Vishnuvardhan Road Kengeri, Bengaluru &ndash; 560 060</div>
+            </div>
+
+            <!-- Right Founders (Top: founder-2, Bottom: college-logo) -->
+            <div class="s01-avatars-col right">
+              <div class="s01-avatar-wrap">
+                <img src="founder_images/founder-2.jpeg" alt="Sri Sri Sri Dr. Nirmalanandanatha Mahaswamiji" class="s01-avatar">
+              </div>
+              <div class="s01-avatar-wrap">
+                <img src="founder_images/college-logo.jpg" alt="SJB Institute of Technology Logo" class="s01-avatar logo">
+              </div>
+            </div>
+          </header>
+
+          <!-- Divider Line -->
+          <div class="s01-divider"></div>
+
+          <!-- Center Presentation Titles -->
+          <div class="s01-main-body">
+            <div class="s01-dept">Department of Computer Science and Engineering</div>
+            <div class="s01-pres-on">Presentation on:</div>
+            <h2 class="s01-project-title">Static Memory (SRAM)</h2>
+            <div class="s01-subject">Subject: Computer Organization and Architecture</div>
           </div>
+
+          <!-- Divider Line -->
+          <div class="s01-divider"></div>
+
+          <!-- Bottom 3-Column Info -->
+          <div class="s01-bottom-grid">
+            <!-- Col 1: Presented by -->
+            <div class="s01-info-col presented-by">
+              <div class="s01-col-heading">Presented by:</div>
+              <ul class="s01-student-list">
+                <li>Puneet Gangur &ndash; <span class="mono">USN: 1JB25CS133</span></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Academic Details -->
+            <div class="s01-info-col academic-info">
+              <div class="s01-meta-row"><span>Academic year :</span> <strong>2026-27</strong></div>
+              <div class="s01-meta-row"><span>Semester :</span> <strong>III semester</strong></div>
+              <div class="s01-meta-row"><span>Branch &amp; Section :</span> <strong>CSE - C</strong></div>
+            </div>
+
+            <!-- Col 3: Submitted to -->
+            <div class="s01-info-col guidance">
+              <div class="s01-col-heading">Submitted to:</div>
+              <div class="s01-guide-name">Mrs. Anusha</div>
+              <div class="s01-guide-role">Assistant Professor</div>
+              <div class="s01-guide-dept">Department of CSE</div>
+            </div>
+          </div>
+
         </div>
       </div>
       <footer class="slide-footer">
