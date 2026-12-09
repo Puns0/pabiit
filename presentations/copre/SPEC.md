@@ -68,7 +68,7 @@ F23. Reference books (for the last slide): Hamacher, Vranesic, Zaky — Computer
 - Structure:
 
 ```
-/index.html                 all 14 <section class="slide" id="s00".."s13">
+/index.html                 all 15 <section class="slide" id="s00".."s14"> (cover + 13 content sections + closing)
 /css/tokens.css             design tokens (Section 4)
 /css/base.css               reset, typography, layout, slide frame
 /css/components.css         sticky note, cards, buttons, switches, tables, tooltips
@@ -148,7 +148,7 @@ Accent usage rule: vermilion is for ONE focal thing per view. Green is for confi
 
 ## 5. GLOBAL BEHAVIOUR
 
-- Slides: 14 sections, `#s00` to `#s13`, stacked vertically, each ≥ 100vh. Scroll-snap `y proximity` (not mandatory, so tall scenes are not trapped). Slides with a pinned scroll scene (s02) use a taller wrapper with `position: sticky` inner stage.
+- Slides: 15 slides, `#s00` to `#s14` (cover + 13 content sections + closing slide), stacked vertically, each ≥ 100vh. Scroll-snap `y proximity` (not mandatory, so tall scenes are not trapped). Slides with a pinned scroll scene (s02) use a taller wrapper with `position: sticky` inner stage.
 - Navigation: ↓ / → / PageDown / Space = next slide; ↑ / ← / PageUp / Shift+Space = previous; Home / End; number entry (type `6` then Enter) jumps to that section. Clicking a progress dot jumps. URL hash updates (`#s06`) and deep links work. Inside an active sim, arrow keys must NOT navigate if a control has focus (use Esc to blur, then arrows navigate).
 - Overview: press `G` for a grid overview of all slides (small paper cards with title + number). Click to jump.
 - Lite mode: press `L` to hide the optional slides s07 and s10 (they are tagged `data-optional`). Section counter then renumbers ("SEC 07 / 11"). A tiny mono badge "LITE" shows in the footer.
@@ -621,6 +621,13 @@ Content:
 - Each row is interactive (`tabindex="0"`, `role="link"`); hover or focus fills its number chip in vermilion and shows `jump to section N` (click / Enter / Space jumps via `goTo`; rows 07 and 10 still display in lite mode and skip to the nearest visible slide).
 Facts used: all earlier.
 Acceptance checklist: every row maps to a facts register item; exact 12 sentences with no questions, references, thank-you, table, or `.explain`; jump navigation works in normal and lite modes.
+
+=====================================================================
+### s14 — THANK YOU  (closing slide, not numbered as a section)
+=====================================================================
+Purpose: closing slide for the deck.
+
+s14 — THANK YOU (closing slide, not numbered as a section): big centred 'THANK YOU'; tiny centred bottom credit 'A Presentation by PABIT Cloud Services'; no header strip; included in dots, grid overview and hash routing.
 
 ---------------------------------------------------------------------
 

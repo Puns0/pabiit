@@ -145,7 +145,7 @@
   function updateSectionNumbers() {
     var visible = getVisibleSlides();
     var contentSlides = visible.filter(function (s) {
-      return s.id !== 's00';
+      return Boolean(s.querySelector('[data-sec-label]'));
     });
     var totalStr = String(contentSlides.length).padStart(2, '0');
 
@@ -205,9 +205,12 @@
         card.dataset.optional = 'true';
       }
 
+      var hasSecHeader = Boolean(slide.querySelector('[data-sec-label]'));
       var num = document.createElement('span');
       num.className = 'overview-card-num';
-      num.textContent = (idx === 0 ? '00 · COVER' : 'SEC ' + String(idx).padStart(2, '0')) +
+      num.textContent = (idx === 0
+        ? '00 · COVER'
+        : (!hasSecHeader ? String(idx).padStart(2, '0') + ' · CLOSING' : 'SEC ' + String(idx).padStart(2, '0'))) +
         (slide.hasAttribute('data-optional') ? ' [OPTIONAL]' : '');
 
       var title = document.createElement('span');
@@ -839,7 +842,7 @@
     }
 
     goTo(nextIdx, { instant: true });
-    announce(liteMode ? 'Lite mode enabled: optional slides hidden' : 'Lite mode disabled: all 14 slides shown');
+    announce(liteMode ? 'Lite mode enabled: optional slides hidden' : 'Lite mode disabled: all ' + allSlides.length + ' slides shown');
   }
 
   function toggleOverview(forceState) {
