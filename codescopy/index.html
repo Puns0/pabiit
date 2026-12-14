@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Programs — CodesCopy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0E14;
+      --bg-card: #131720;
+      --bg-code: #07090D;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(139, 92, 246, 0.4);
+      --primary: #8B5CF6;
+      --primary-light: #A78BFA;
+      --primary-glow: rgba(139, 92, 246, 0.15);
+      --accent-cyan: #06B6D4;
+      --text: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      --success: #10B981;
+      --success-glow: rgba(16, 185, 129, 0.2);
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding-bottom: 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, rgba(19, 23, 32, 0.95) 0%, rgba(11, 14, 20, 0.8) 100%);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      padding: 16px 24px;
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-title-box h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-badge {
+      background: var(--primary-glow);
+      color: var(--primary-light);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Nav pills */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Top Banner */
+    .info-banner {
+      background: rgba(6, 182, 212, 0.06);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    .info-banner-icon {
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-banner code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* Program Card */
+    .program-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      scroll-margin-top: 110px;
+    }
+
+    .program-card:hover {
+      border-color: rgba(139, 92, 246, 0.3);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Card Header */
+    .card-header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prog-num-badge {
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .card-topic {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+      outline: none;
+    }
+
+    .copy-btn:hover {
+      background: #7C3AED;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      box-shadow: 0 2px 10px var(--success-glow);
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Code Block */
+    .code-container {
+      position: relative;
+      background: var(--bg-code);
+      overflow-x: auto;
+    }
+
+    pre {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #E2E8F0;
+      tab-size: 4;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting */
+    .syn-preproc { color: #F472B6; font-weight: 600; }
+    .syn-keyword { color: #A78BFA; font-weight: 600; }
+    .syn-type    { color: #38BDF8; font-weight: 600; }
+    .syn-string  { color: #34D399; }
+    .syn-num     { color: #FBBF24; }
+    .syn-comment { color: #64748B; font-style: italic; }
+    .syn-func    { color: #60A5FA; }
+
+    /* Collapsible Details */
+    .details-toggle {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    details summary {
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s ease;
+    }
+
+    details summary:hover {
+      color: var(--primary-light);
+    }
+
+    details[open] summary {
+      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+    }
+
+    .details-content {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .details-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .details-box-title {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .details-box pre {
+      background: transparent;
+      padding: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #94A3B8;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #181E29;
+      color: var(--text);
+      border: 1px solid var(--success);
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-icon {
+      color: var(--success);
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .copy-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="header-title-box">
+        <h1>
+          <span>DSA Lab - C Programs</span>
+          <span class="header-badge">12 Programs</span>
+        </h1>
+        <p class="header-subtitle">Click the copy button on any program to copy clean C source code</p>
+      </div>
+      <nav class="nav-pills" aria-label="Jump to program">
+        <a href="#prog-1p" class="nav-pill">1p.c</a>
+        <a href="#prog-2p" class="nav-pill">2p.c</a>
+        <a href="#prog-3p" class="nav-pill">3p.c</a>
+        <a href="#prog-4p" class="nav-pill">4p.c</a>
+        <a href="#prog-5ap" class="nav-pill">5ap.c</a>
+        <a href="#prog-5bp" class="nav-pill">5bp.c</a>
+        <a href="#prog-6p" class="nav-pill">6p.c</a>
+        <a href="#prog-7p" class="nav-pill">7p.c</a>
+        <a href="#prog-8p" class="nav-pill">8p.c</a>
+        <a href="#prog-9p" class="nav-pill">9p.c</a>
+        <a href="#prog-10ap" class="nav-pill">10ap.c</a>
+        <a href="#prog-10bp" class="nav-pill">10bp.c</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <div class="info-banner">
+      <svg class="info-banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>Compilation Info:</strong> Save any snippet with its matching <code>.c</code> filename (e.g. <code>1p.c</code>) and compile with <code>gcc 1p.c -o out</code> (use <code>-lm</code> for <code>5ap.c</code>).
+      </div>
+    </div>
+
+    <!-- 1p.c -->
+    <article class="program-card" id="prog-1p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">1p</span>
+          <h2 class="card-title">1p.c</h2>
+          <span class="card-topic">Dynamic Calendar (Structs &amp; malloc)</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-1p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-1p"><span class="syn-preproc">#include</span> <span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span> <span class="syn-string">&lt;stdlib.h&gt;</span>
+
+<span class="syn-keyword">struct</span> day {
+    <span class="syn-type">char</span> *dayname;
+    <span class="syn-type">int</span> date;
+    <span class="syn-type">char</span> *activity;
+};
+
+<span class="syn-type">void</span> <span class="syn-func">create</span>(<span class="syn-keyword">struct</span> day *day) {
+    day-&gt;dayname = (<span class="syn-type">char</span> *)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-type">char</span>) * <span class="syn-num">20</span>);
+    day-&gt;activity = (<span class="syn-type">char</span> *)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-type">char</span>) * <span class="syn-num">100</span>);
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the day name: "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%19s"</span>, day-&gt;dayname);
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the date: "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;day-&gt;date);
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the activity: "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">" %99[^\n]"</span>, day-&gt;activity);
+}
+
+<span class="syn-type">void</span> <span class="syn-func">read</span>(<span class="syn-keyword">struct</span> day *calendar, <span class="syn-type">int</span> n) {
+    <span class="syn-type">int</span> i;
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the details of week\n"</span>);
+
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"\nDay %d\n"</span>, i + <span class="syn-num">1</span>);
+        <span class="syn-func">create</span>(&amp;calendar[i]);
+    }
+}
+
+<span class="syn-type">void</span> <span class="syn-func">display</span>(<span class="syn-keyword">struct</span> day *calendar, <span class="syn-type">int</span> n) {
+    <span class="syn-type">int</span> i;
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"\nDetails of week:\n"</span>);
+
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"\nDay %d\n"</span>, i + <span class="syn-num">1</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"Day Name: %s\nDate: %d\nActivity: %s\n"</span>,
+               calendar[i].dayname,
+               calendar[i].date,
+               calendar[i].activity);
+    }
+}
+
+<span class="syn-type">void</span> <span class="syn-func">freemem</span>(<span class="syn-keyword">struct</span> day *calendar, <span class="syn-type">int</span> n) {
+    <span class="syn-type">int</span> i;
+
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++) {
+        <span class="syn-func">free</span>(calendar[i].dayname);
+        <span class="syn-func">free</span>(calendar[i].activity);
+    }
+}
+
+<span class="syn-type">void</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> n;
+    <span class="syn-keyword">struct</span> day *calendar;
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter size of calendar = "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+
+    calendar = (<span class="syn-keyword">struct</span> day *)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-keyword">struct</span> day) * n);
+
+    <span class="syn-keyword">if</span> (calendar == NULL) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"Memory allocation failed"</span>);
+    }
+
+    <span class="syn-func">read</span>(calendar, n);
+    <span class="syn-func">display</span>(calendar, n);
+
+    <span class="syn-func">freemem</span>(calendar, n);
+    <span class="syn-func">free</span>(calendar);
+
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (1p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 1p.c -o 1p
+./1p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 2p.c -->
+    <article class="program-card" id="prog-2p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">2p</span>
+          <h2 class="card-title">2p.c</h2>
+          <span class="card-topic">String Pattern Matching &amp; Replacement</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-2p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-2p"><span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-type">char</span> str[<span class="syn-num">100</span>], pat[<span class="syn-num">50</span>], rep[<span class="syn-num">50</span>], ans[<span class="syn-num">500</span>];
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> c = <span class="syn-num">0</span>, m = <span class="syn-num">0</span>, i = <span class="syn-num">0</span>, j = <span class="syn-num">0</span>, k, flag = <span class="syn-num">0</span>;
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the main string :\n"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">" %s"</span>, str);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the pattern string :\n"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">" %s"</span>, pat);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the replace string :\n"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">" %s"</span>, rep);
+    <span class="syn-keyword">while</span> (str[c] != <span class="syn-string">'\0'</span>) {
+        <span class="syn-keyword">if</span> (str[m] == pat[i]) {
+            i++; m++;
+            <span class="syn-keyword">if</span> (pat[i] == <span class="syn-string">'\0'</span>) {            <span class="syn-comment">// full match</span>
+                flag = <span class="syn-num">1</span>;
+                <span class="syn-keyword">for</span> (k = <span class="syn-num">0</span>; rep[k] != <span class="syn-string">'\0'</span>; k++) ans[j++] = rep[k];
+                i = <span class="syn-num">0</span>; c = m;
+            }
+        } <span class="syn-keyword">else</span> {
+            ans[j++] = str[c++];
+            m = c; i = <span class="syn-num">0</span>;
+        }
+    }
+    ans[j] = <span class="syn-string">'\0'</span>;
+    <span class="syn-keyword">if</span> (flag) <span class="syn-func">printf</span>(<span class="syn-string">"\n Resultant String is %s"</span>, ans);
+    <span class="syn-keyword">else</span> <span class="syn-func">printf</span>(<span class="syn-string">"\n Pattern String is not found"</span>);
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (2p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 2p.c -o 2p
+./2p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 3p.c -->
+    <article class="program-card" id="prog-3p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">3p</span>
+          <h2 class="card-title">3p.c</h2>
+          <span class="card-topic">Stack Operations &amp; Palindrome Check</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-3p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-3p"><span class="syn-comment">/*
+Develop a menu driven program in c for the following operations on stack of integers
+a. Push element
+b. pop
+c. Demonstrate overflow and underflow conditions.
+d. Demonstrate how stack can be used to check whether a string is a palindrome.
+e. Display Status
+f. exit
+
+*/</span>
+
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdlib.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;string.h&gt;</span>
+<span class="syn-preproc">#define</span> max <span class="syn-num">5</span>
+<span class="syn-type">int</span> i,top=-<span class="syn-num">1</span>,s[max],top1=-<span class="syn-num">1</span>;
+<span class="syn-type">char</span> s1[<span class="syn-num">20</span>];
+<span class="syn-type">int</span> <span class="syn-func">full</span>(){
+    <span class="syn-keyword">return</span>((top==(max-<span class="syn-num">1</span>)?<span class="syn-num">1</span>:<span class="syn-num">0</span>));
+}
+<span class="syn-type">int</span> <span class="syn-func">empty</span>(){
+    <span class="syn-keyword">return</span>((top==-<span class="syn-num">1</span>)?<span class="syn-num">1</span>:<span class="syn-num">0</span>);
+}
+<span class="syn-type">void</span> <span class="syn-func">push</span>(<span class="syn-type">int</span> ele){
+    <span class="syn-keyword">if</span>(<span class="syn-func">full</span>()==<span class="syn-num">1</span>){
+        <span class="syn-func">printf</span>(<span class="syn-string">"Stack is full\n"</span>);
+    }
+    <span class="syn-keyword">else</span>{
+        s[++top]=ele;
+    }
+}
+<span class="syn-type">void</span> <span class="syn-func">pop</span>(){
+    <span class="syn-keyword">if</span>(<span class="syn-func">empty</span>()==<span class="syn-num">1</span>){<span class="syn-func">printf</span>(<span class="syn-string">"Stack is empty\n"</span>);}
+    <span class="syn-keyword">else</span>{
+        <span class="syn-func">printf</span>(<span class="syn-string">"Popped element: %d\n"</span>,s[top--]);
+    }
+}
+<span class="syn-type">void</span> <span class="syn-func">display</span>(){
+    <span class="syn-keyword">if</span>(<span class="syn-func">empty</span>()==<span class="syn-num">1</span>){<span class="syn-func">printf</span>(<span class="syn-string">"Stack is empty\n"</span>);}
+    <span class="syn-keyword">else</span>{
+        <span class="syn-keyword">for</span>(i=top;i&gt;=<span class="syn-num">0</span>;i--){
+            <span class="syn-func">printf</span>(<span class="syn-string">"%d\n"</span>,s[i]);
+        }
+    }
+}
+<span class="syn-type">void</span> <span class="syn-func">palindrome</span>(<span class="syn-type">char</span> str[]){
+    <span class="syn-type">int</span> l,c=<span class="syn-num">0</span>;
+    top1=-<span class="syn-num">1</span>;
+    l=<span class="syn-func">strlen</span>(str);
+    <span class="syn-keyword">for</span>(i=<span class="syn-num">0</span>;str[i]!=<span class="syn-string">'\0'</span>;i++)
+        s1[++top1] = str[i];
+    <span class="syn-keyword">for</span>(i=<span class="syn-num">0</span>;str[i]!=<span class="syn-string">'\0'</span>;i++){
+        <span class="syn-keyword">if</span>(str[i]==s1[top1--])
+        c++;
+    }
+    <span class="syn-keyword">if</span>(l==c)
+        <span class="syn-func">printf</span>(<span class="syn-string">"\n Palindrome\n"</span>);
+    <span class="syn-keyword">else</span>
+        <span class="syn-func">printf</span>(<span class="syn-string">"\n Not a Palindrome\n"</span>);
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>(){
+    <span class="syn-type">int</span> ele,ch;
+    <span class="syn-type">char</span> str[<span class="syn-num">20</span>];
+    <span class="syn-keyword">while</span>(<span class="syn-num">1</span>){
+        <span class="syn-func">printf</span>(<span class="syn-string">"1.Push 2.Pop 3.Display 4.Palindrome 5. Exit\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"Enter your choice\n"</span>);
+        <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;ch);
+        <span class="syn-keyword">switch</span>(ch){
+            <span class="syn-keyword">case</span> <span class="syn-num">1</span>:
+            <span class="syn-func">printf</span>(<span class="syn-string">"Enter element to push:\n"</span>);
+            <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;ele);
+            <span class="syn-func">push</span>(ele);
+            <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">2</span>:
+            <span class="syn-func">pop</span>();
+            <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">3</span>:
+            <span class="syn-func">printf</span>(<span class="syn-string">"Status of stack\n"</span>);
+            <span class="syn-func">display</span>();
+            <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">4</span>:
+            <span class="syn-func">printf</span>(<span class="syn-string">"Enter a string:\n"</span>);
+            <span class="syn-func">scanf</span>(<span class="syn-string">"%s"</span>,str);
+            <span class="syn-func">palindrome</span>(str);
+            <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">5</span>:
+            <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+            <span class="syn-keyword">default</span>:
+            <span class="syn-func">printf</span>(<span class="syn-string">"Wrong choice. Choose Valid choice\n"</span>);
+        }
+    }
+    <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (3p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 3p.c -o 3p
+./3p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 4p.c -->
+    <article class="program-card" id="prog-4p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">4p</span>
+          <h2 class="card-title">4p.c</h2>
+          <span class="card-topic">Infix to Postfix Conversion</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-4p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-4p"><span class="syn-comment">/*
+Develop a program in C for converting infix to postfix
+*/</span>
+
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;ctype.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;string.h&gt;</span>
+<span class="syn-type">char</span> s[<span class="syn-num">20</span>];
+<span class="syn-type">int</span> top=-<span class="syn-num">1</span>;
+<span class="syn-type">char</span> infix[<span class="syn-num">20</span>],postfix[<span class="syn-num">20</span>];
+<span class="syn-type">int</span> <span class="syn-func">precedence</span>(<span class="syn-type">char</span> top, <span class="syn-type">char</span> cur){
+    <span class="syn-keyword">if</span>(top!=<span class="syn-string">'('</span>&amp;&amp; cur==<span class="syn-string">')'</span>)
+        <span class="syn-keyword">return</span> <span class="syn-num">1</span>;
+    <span class="syn-keyword">else</span> <span class="syn-keyword">if</span>((top==<span class="syn-string">'*'</span>||top ==<span class="syn-string">'%'</span>||top ==<span class="syn-string">'/'</span>||top ==<span class="syn-string">'^'</span>)&amp;&amp;(cur==<span class="syn-string">'+'</span>||cur==<span class="syn-string">'-'</span>||cur==<span class="syn-string">'*'</span>||cur==<span class="syn-string">'/'</span>))
+        <span class="syn-keyword">return</span> <span class="syn-num">1</span>;
+    <span class="syn-keyword">else</span> <span class="syn-keyword">if</span>((top ==<span class="syn-string">'+'</span>||top ==<span class="syn-string">'-'</span>)&amp;&amp;(cur==<span class="syn-string">'+'</span>||cur==<span class="syn-string">'-'</span>))
+        <span class="syn-keyword">return</span> <span class="syn-num">1</span>;
+    <span class="syn-keyword">else</span> 
+        <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
+}
+<span class="syn-type">void</span> <span class="syn-func">convert</span>(){
+    <span class="syn-type">int</span> i=<span class="syn-num">0</span>,j=<span class="syn-num">0</span>;
+    <span class="syn-type">char</span> ch;
+    <span class="syn-keyword">while</span>(infix[i]!=<span class="syn-string">'\0'</span>){
+        ch=infix[i];
+        <span class="syn-keyword">if</span>(<span class="syn-func">isalpha</span>(ch)){
+            postfix[j++]=ch;
+            i++;
+        }
+        <span class="syn-keyword">else</span>{
+            <span class="syn-keyword">while</span>(top!=-<span class="syn-num">1</span>&amp;&amp;<span class="syn-func">precedence</span>(s[top],ch)==<span class="syn-num">1</span>){
+                postfix[j++] = s[top--];
+                <span class="syn-keyword">if</span>(top==-<span class="syn-num">1</span>||ch==<span class="syn-string">')'</span>)
+                    s[++top]=ch;
+            }
+        }
+            
+        
+    }
+    <span class="syn-keyword">while</span>(top!=-<span class="syn-num">1</span>){
+        ch = s[top--];
+        <span class="syn-keyword">if</span>(ch!=<span class="syn-string">')'</span>)
+            postfix[j++]=ch;   
+        }
+    postfix[j]=<span class="syn-string">'\0'</span>;
+}
+
+<span class="syn-type">void</span> <span class="syn-func">main</span>(){
+    <span class="syn-func">printf</span>(<span class="syn-string">"\n enter the infix expression"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%s"</span>,infix);
+    <span class="syn-func">convert</span>();
+    <span class="syn-func">printf</span>(<span class="syn-string">"\n the postfix expression is"</span>);
+    <span class="syn-func">printf</span>(<span class="syn-string">"%s"</span>,postfix);
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (4p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 4p.c -o 4p
+./4p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 5ap.c -->
+    <article class="program-card" id="prog-5ap">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">5ap</span>
+          <h2 class="card-title">5ap.c</h2>
+          <span class="card-topic">Postfix Expression Evaluation</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-5ap', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-5ap"><span class="syn-comment">/*
+Evaluate suffix/postfix expression
+*/</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;string.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;math.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdlib.h&gt;</span>
+<span class="syn-type">char</span> postfix[<span class="syn-num">20</span>];
+<span class="syn-type">int</span> s[<span class="syn-num">20</span>],top=-<span class="syn-num">1</span>;
+<span class="syn-type">void</span> <span class="syn-func">push</span>(<span class="syn-type">int</span> n){
+    s[++top]=n;
+}
+<span class="syn-type">int</span> <span class="syn-func">pop</span>(){
+    <span class="syn-keyword">return</span> s[top--];
+}
+<span class="syn-type">int</span> <span class="syn-func">operation</span>(<span class="syn-type">int</span> op1,<span class="syn-type">char</span> ch, <span class="syn-type">int</span> op2){
+    <span class="syn-keyword">switch</span>(ch){
+        <span class="syn-keyword">case</span> <span class="syn-string">'+'</span>:
+            <span class="syn-keyword">return</span>(op1+op2);
+        <span class="syn-keyword">case</span> <span class="syn-string">'-'</span>:
+            <span class="syn-keyword">return</span>(op1-op2);
+        <span class="syn-keyword">case</span> <span class="syn-string">'*'</span>:
+            <span class="syn-keyword">return</span>(op1*op2);
+        <span class="syn-keyword">case</span> <span class="syn-string">'/'</span>:
+            <span class="syn-keyword">return</span>(op1/op2);
+        <span class="syn-keyword">case</span> <span class="syn-string">'%'</span>:
+            <span class="syn-keyword">return</span>(op1%op2);
+        <span class="syn-keyword">case</span> <span class="syn-string">'^'</span>:
+            <span class="syn-keyword">return</span>(<span class="syn-func">pow</span>(op1,op2));
+        <span class="syn-keyword">default</span>:
+            <span class="syn-func">printf</span>(<span class="syn-string">"invalid operator"</span>);
+            <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+    }
+}
+<span class="syn-type">void</span> <span class="syn-func">evaluate</span>(){
+    <span class="syn-type">int</span> i=<span class="syn-num">0</span>,res=<span class="syn-num">0</span>,op1,op2;
+    <span class="syn-type">char</span> symb;
+    <span class="syn-keyword">while</span>(postfix[i]!=<span class="syn-string">'\0'</span>){
+        symb = postfix[i++];
+        <span class="syn-keyword">if</span>(symb&lt;=<span class="syn-string">'9'</span>&amp;&amp;symb&gt;=<span class="syn-string">'0'</span>){
+            <span class="syn-func">push</span>(symb-<span class="syn-string">'0'</span>);
+        }
+        <span class="syn-keyword">else</span>{
+            op2 = <span class="syn-func">pop</span>();
+            op1 = <span class="syn-func">pop</span>();
+            res = <span class="syn-func">operation</span>(op1,symb,op2);
+            <span class="syn-func">push</span>(res);
+        }
+    }
+    res=<span class="syn-func">pop</span>();
+    <span class="syn-func">printf</span>(<span class="syn-string">"Result=%d\n"</span>,res);
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>(){
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter a postfix expression:"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%s"</span>,postfix);
+    <span class="syn-func">evaluate</span>();
+    <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (5ap.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 5ap.c -o 5ap -lm
+./5ap</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 5bp.c -->
+    <article class="program-card" id="prog-5bp">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">5bp</span>
+          <h2 class="card-title">5bp.c</h2>
+          <span class="card-topic">Tower of Hanoi (Recursion)</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-5bp', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-5bp"><span class="syn-comment">/*Tower of Hanoi*/</span>
+
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-type">void</span> <span class="syn-func">toh</span>(<span class="syn-type">int</span> n, <span class="syn-type">char</span> s, <span class="syn-type">char</span> a, <span class="syn-type">char</span> d) {
+    <span class="syn-keyword">if</span> (n == <span class="syn-num">1</span>) { <span class="syn-func">printf</span>(<span class="syn-string">"move disk 1 from %c to %c\n"</span>, s, d); <span class="syn-keyword">return</span>; }
+    <span class="syn-func">toh</span>(n-<span class="syn-num">1</span>, s, d, a);
+    <span class="syn-func">printf</span>(<span class="syn-string">"move disk %d from %c to %c\n"</span>, n, s, d);
+    <span class="syn-func">toh</span>(n-<span class="syn-num">1</span>, a, s, d);
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> n;
+    <span class="syn-func">printf</span>(<span class="syn-string">"enter the no. of disks : "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+    <span class="syn-func">toh</span>(n, <span class="syn-string">'A'</span>, <span class="syn-string">'B'</span>, <span class="syn-string">'C'</span>);
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (5bp.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 5bp.c -o 5bp
+./5bp</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 6p.c -->
+    <article class="program-card" id="prog-6p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">6p</span>
+          <h2 class="card-title">6p.c</h2>
+          <span class="card-topic">Circular Queue of Characters</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-6p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-6p"><span class="syn-comment">/*
+Develop a menu driven program in C for the following operations on a circular queue ofcharacters
+a. Insert
+b. Delete
+c. Demonstrate overflow and underflow
+d. Display
+e. exit
+*/</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdlib.h&gt;</span>
+<span class="syn-preproc">#define</span> max <span class="syn-num">5</span>
+<span class="syn-type">char</span> q[max];
+<span class="syn-type">int</span> f,r;
+<span class="syn-type">int</span> <span class="syn-func">full</span>(){
+    <span class="syn-keyword">return</span>((f==r)?<span class="syn-num">1</span>:<span class="syn-num">0</span>);
+}
+<span class="syn-type">void</span> <span class="syn-func">insert</span>(<span class="syn-type">char</span> c){
+    r= (r+<span class="syn-num">1</span>)%max;
+    <span class="syn-keyword">if</span>(<span class="syn-func">full</span>()==<span class="syn-num">1</span>){
+        <span class="syn-func">printf</span>(<span class="syn-string">"Queue is full:\n"</span>);
+        r=(r==<span class="syn-num">0</span>?max-<span class="syn-num">1</span>:r-<span class="syn-num">1</span>);
+    
+    }
+    <span class="syn-keyword">else</span>
+        q[r]=c;
+}
+
+<span class="syn-type">int</span> <span class="syn-func">empty</span>(){
+    <span class="syn-keyword">return</span>((f==r)?<span class="syn-num">1</span>:<span class="syn-num">0</span>);
+}
+<span class="syn-type">void</span> <span class="syn-func">delete</span>(){
+    <span class="syn-keyword">if</span>(<span class="syn-func">empty</span>()==<span class="syn-num">1</span>)
+        <span class="syn-func">printf</span>(<span class="syn-string">"Queue is empty\n"</span>);
+    <span class="syn-keyword">else</span> {
+        f = (f+<span class="syn-num">1</span>)%max;
+        <span class="syn-func">printf</span>(<span class="syn-string">"Deleted element is %c\n"</span>,q[f]);
+    }
+}
+<span class="syn-type">void</span> <span class="syn-func">display</span>(){
+    <span class="syn-keyword">if</span>(<span class="syn-func">empty</span>()==<span class="syn-num">1</span>)
+    <span class="syn-func">printf</span>(<span class="syn-string">"Queue is empty\n"</span>);
+    <span class="syn-keyword">else</span> {
+        <span class="syn-keyword">for</span>(<span class="syn-type">int</span> i=(f+<span class="syn-num">1</span>)%max;i!=(r+<span class="syn-num">1</span>)%max;i=(i+<span class="syn-num">1</span>)%max){
+            <span class="syn-func">printf</span>(<span class="syn-string">"%c\t"</span>,q[i]);
+        }   
+    }
+}
+
+<span class="syn-type">int</span> <span class="syn-func">main</span>(){
+    <span class="syn-type">char</span> ele;
+    <span class="syn-type">int</span> choice;
+    f=max-<span class="syn-num">1</span>;
+    r=max-<span class="syn-num">1</span>;
+    <span class="syn-keyword">while</span>(<span class="syn-num">1</span>){
+        <span class="syn-func">printf</span>(<span class="syn-string">"\n1.Insert 2.Delete 3.Display 4.Exit"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"\nEnter your choice"</span>);
+        <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>,&amp;choice);
+        <span class="syn-keyword">switch</span>(choice){
+            <span class="syn-keyword">case</span> <span class="syn-num">1</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Enter character to insert"</span>);
+                    <span class="syn-func">scanf</span>(<span class="syn-string">" %c"</span>,&amp;ele);
+                    <span class="syn-func">insert</span>(ele);
+                    <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">2</span>: <span class="syn-func">delete</span>();
+                    <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">3</span>: <span class="syn-func">display</span>();
+                    <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">case</span> <span class="syn-num">4</span>: <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+                    <span class="syn-keyword">break</span>;
+            <span class="syn-keyword">default</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Invalid choice\n"</span>);
+                     <span class="syn-keyword">break</span>;
+        }
+    }
+    <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (6p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 6p.c -o 6p
+./6p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 7p.c -->
+    <article class="program-card" id="prog-7p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">7p</span>
+          <h2 class="card-title">7p.c</h2>
+          <span class="card-topic">Singly Linked List (Student Records)</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-7p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-7p"><span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdlib.h&gt;</span>
+<span class="syn-keyword">typedef</span> <span class="syn-keyword">struct</span> node {
+    <span class="syn-type">char</span> usn[<span class="syn-num">20</span>], name[<span class="syn-num">20</span>], prog[<span class="syn-num">20</span>];
+    <span class="syn-type">int</span> sem; <span class="syn-type">long</span> ph;
+    <span class="syn-keyword">struct</span> node *link;
+} *<span class="syn-type">NODE</span>;
+<span class="syn-type">NODE</span> head = NULL;
+<span class="syn-type">int</span> count = <span class="syn-num">0</span>;
+<span class="syn-type">NODE</span> <span class="syn-func">get</span>() {
+    <span class="syn-type">NODE</span> p = (<span class="syn-type">NODE</span>)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-keyword">struct</span> node));
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the USN, Name, Program, Sem and Phone no\n"</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%s %s %s %d %ld"</span>, p-&gt;usn, p-&gt;name, p-&gt;prog, &amp;p-&gt;sem, &amp;p-&gt;ph);
+    p-&gt;link = NULL;
+    count++;
+    <span class="syn-keyword">return</span> p;
+}
+<span class="syn-type">void</span> <span class="syn-func">front</span>() { <span class="syn-type">NODE</span> p = <span class="syn-func">get</span>(); p-&gt;link = head; head = p; }
+<span class="syn-type">void</span> <span class="syn-func">end</span>() {
+    <span class="syn-type">NODE</span> p = <span class="syn-func">get</span>(), q;
+    <span class="syn-keyword">if</span> (head == NULL) { head = p; <span class="syn-keyword">return</span>; }
+    <span class="syn-keyword">for</span> (q = head; q-&gt;link; q = q-&gt;link);
+    q-&gt;link = p;
+}
+<span class="syn-type">void</span> <span class="syn-func">del</span>(<span class="syn-type">int</span> last) {
+    <span class="syn-type">NODE</span> p = head, q = NULL;
+    <span class="syn-keyword">if</span> (!head) { <span class="syn-func">printf</span>(<span class="syn-string">"List is empty\n"</span>); <span class="syn-keyword">return</span>; }
+    <span class="syn-keyword">if</span> (last) <span class="syn-keyword">for</span> (; p-&gt;link; p = p-&gt;link) q = p;
+    <span class="syn-keyword">if</span> (q) q-&gt;link = NULL;
+    <span class="syn-keyword">else</span> head = p-&gt;link;
+    <span class="syn-func">printf</span>(<span class="syn-string">"Deleted data for USN is %s\n"</span>, p-&gt;usn);
+    <span class="syn-func">free</span>(p);
+    count--;
+}
+<span class="syn-type">void</span> <span class="syn-func">display</span>() {
+    <span class="syn-type">NODE</span> p;
+    <span class="syn-keyword">if</span> (!head) { <span class="syn-func">printf</span>(<span class="syn-string">"List is empty\n"</span>); <span class="syn-keyword">return</span>; }
+    <span class="syn-func">printf</span>(<span class="syn-string">"Status\nNumber of students data stored = %d\n"</span>, count);
+    <span class="syn-keyword">for</span> (p = head; p; p = p-&gt;link)
+        <span class="syn-func">printf</span>(<span class="syn-string">"USN:%s\tName=%s\tProgram=%s\tSem=%d\tPhone=%ld\n"</span>, p-&gt;usn, p-&gt;name, p-&gt;prog, p-&gt;sem, 
+p-&gt;ph);
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> ch, n, i;
+    <span class="syn-keyword">while</span> (<span class="syn-num">1</span>) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"1:Create\n2:Display\n3:Insertend\n4:Deleteend\n5:Insertfront\n6:Deletefront\n7:Exit\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"Enter your choice : "</span>);
+        <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;ch);
+        <span class="syn-keyword">switch</span> (ch) {
+        <span class="syn-keyword">case</span> <span class="syn-num">1</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Enter number of students : "</span>);
+                <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+                <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++) <span class="syn-func">front</span>();
+                <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">2</span>: <span class="syn-func">display</span>(); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">3</span>: <span class="syn-func">end</span>(); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">4</span>: <span class="syn-func">del</span>(<span class="syn-num">1</span>); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">5</span>: <span class="syn-func">front</span>(); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">6</span>: <span class="syn-func">del</span>(<span class="syn-num">0</span>); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">7</span>: <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+        <span class="syn-keyword">default</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Invalid choice selected\n"</span>);
+        }
+    }
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (7p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 7p.c -o 7p
+./7p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 8p.c -->
+    <article class="program-card" id="prog-8p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">8p</span>
+          <h2 class="card-title">8p.c</h2>
+          <span class="card-topic">Doubly Linked List (Employee Records)</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-8p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-8p"><span class="syn-preproc">#include</span> <span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span> <span class="syn-string">&lt;stdlib.h&gt;</span>
+
+<span class="syn-keyword">typedef</span> <span class="syn-keyword">struct</span> node {
+    <span class="syn-type">char</span> ssn[<span class="syn-num">20</span>], name[<span class="syn-num">20</span>], des[<span class="syn-num">20</span>], dept[<span class="syn-num">20</span>];
+    <span class="syn-type">float</span> sal;
+    <span class="syn-type">long</span> ph;
+
+    <span class="syn-keyword">struct</span> node *l, *r;
+} *<span class="syn-type">NODE</span>;
+
+<span class="syn-type">NODE</span> head = NULL;
+
+
+<span class="syn-comment">// Create a new node</span>
+<span class="syn-type">NODE</span> <span class="syn-func">get</span>() {
+    <span class="syn-type">NODE</span> p = (<span class="syn-type">NODE</span>)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-keyword">struct</span> node));
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter SSN, Name, Designation, Department, Salary and Phone no\n"</span>);
+
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%s %s %s %s %f %ld"</span>,
+          p-&gt;ssn, p-&gt;name, p-&gt;des, p-&gt;dept, &amp;p-&gt;sal, &amp;p-&gt;ph);
+
+    p-&gt;l = p-&gt;r = NULL;
+
+    <span class="syn-keyword">return</span> p;
+}
+
+
+<span class="syn-comment">// Insert at front</span>
+<span class="syn-type">void</span> <span class="syn-func">front</span>() {
+    <span class="syn-type">NODE</span> p = <span class="syn-func">get</span>();
+
+    p-&gt;r = head;
+
+    <span class="syn-keyword">if</span> (head)
+        head-&gt;l = p;
+
+    head = p;
+}
+
+
+<span class="syn-comment">// Insert at end</span>
+<span class="syn-type">void</span> <span class="syn-func">end</span>() {
+    <span class="syn-type">NODE</span> p = <span class="syn-func">get</span>(), q;
+
+    <span class="syn-keyword">if</span> (!head) {
+        head = p;
+        <span class="syn-keyword">return</span>;
+    }
+
+    <span class="syn-keyword">for</span> (q = head; q-&gt;r; q = q-&gt;r);
+
+    q-&gt;r = p;
+    p-&gt;l = q;
+}
+
+
+<span class="syn-comment">// Delete at front or end</span>
+<span class="syn-type">void</span> <span class="syn-func">del</span>(<span class="syn-type">int</span> last) {
+    <span class="syn-type">NODE</span> p = head;
+
+    <span class="syn-keyword">if</span> (!head) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"List is empty\n"</span>);
+        <span class="syn-keyword">return</span>;
+    }
+
+    <span class="syn-keyword">if</span> (last)
+        <span class="syn-keyword">while</span> (p-&gt;r)
+            p = p-&gt;r;
+
+    <span class="syn-keyword">if</span> (p-&gt;l)
+        p-&gt;l-&gt;r = p-&gt;r;
+    <span class="syn-keyword">else</span>
+        head = p-&gt;r;
+
+    <span class="syn-keyword">if</span> (p-&gt;r)
+        p-&gt;r-&gt;l = p-&gt;l;
+
+    <span class="syn-func">printf</span>(<span class="syn-string">"Deleted data for SSN is %s\n"</span>, p-&gt;ssn);
+
+    <span class="syn-func">free</span>(p);
+}
+
+
+<span class="syn-comment">// Display the list</span>
+<span class="syn-type">void</span> <span class="syn-func">display</span>() {
+    <span class="syn-type">NODE</span> p;
+
+    <span class="syn-keyword">if</span> (!head)
+        <span class="syn-func">printf</span>(<span class="syn-string">"List is empty\n"</span>);
+
+    <span class="syn-keyword">for</span> (p = head; p; p = p-&gt;r) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"SSN=%s\tName=%s\tDesignation=%s\tDepartment=%s\tSalary=%f\tPhone=%ld\n"</span>,
+               p-&gt;ssn, p-&gt;name, p-&gt;des, p-&gt;dept, p-&gt;sal, p-&gt;ph);
+    }
+}
+
+
+<span class="syn-comment">// Main function</span>
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> ch, n, i;
+
+    <span class="syn-keyword">while</span> (<span class="syn-num">1</span>) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"1. Create\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"2. Insert front\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"3. Insert end\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"4. Delete front\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"5. Delete end\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"6. Display\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"7. Exit\n"</span>);
+
+        <span class="syn-func">printf</span>(<span class="syn-string">"Enter your choice: "</span>);
+        <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;ch);
+
+        <span class="syn-keyword">switch</span> (ch) {
+
+            <span class="syn-keyword">case</span> <span class="syn-num">1</span>:
+                <span class="syn-func">printf</span>(<span class="syn-string">"Enter no. of nodes: "</span>);
+                <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+
+                <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++)
+                    <span class="syn-func">end</span>();
+
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">2</span>:
+                <span class="syn-func">front</span>();
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">3</span>:
+                <span class="syn-func">end</span>();
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">4</span>:
+                <span class="syn-func">del</span>(<span class="syn-num">0</span>);
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">5</span>:
+                <span class="syn-func">del</span>(<span class="syn-num">1</span>);
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">6</span>:
+                <span class="syn-func">display</span>();
+                <span class="syn-keyword">break</span>;
+
+            <span class="syn-keyword">case</span> <span class="syn-num">7</span>:
+                <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+
+            <span class="syn-keyword">default</span>:
+                <span class="syn-func">printf</span>(<span class="syn-string">"Invalid choice selected\n"</span>);
+        }
+    }
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (8p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 8p.c -o 8p
+./8p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 9p.c -->
+    <article class="program-card" id="prog-9p">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">9p</span>
+          <h2 class="card-title">9p.c</h2>
+          <span class="card-topic">Binary Search Tree (Traversals &amp; Search)</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-9p', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-9p"><span class="syn-comment">/*Menu-driven binary search tree of integers: create, traverse (inorder, preorder, postorder) and search a key.*/</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdlib.h&gt;</span>
+<span class="syn-keyword">typedef</span> <span class="syn-keyword">struct</span> node { <span class="syn-type">int</span> data; <span class="syn-keyword">struct</span> node *l, *r; } *<span class="syn-type">NODE</span>;
+<span class="syn-type">NODE</span> <span class="syn-func">insert</span>(<span class="syn-type">NODE</span> t, <span class="syn-type">int</span> x) {
+    <span class="syn-keyword">if</span> (!t) {
+        t = (<span class="syn-type">NODE</span>)<span class="syn-func">malloc</span>(<span class="syn-keyword">sizeof</span>(<span class="syn-keyword">struct</span> node));
+        t-&gt;data = x;
+        t-&gt;l = t-&gt;r = NULL;
+    }
+    <span class="syn-keyword">else</span> <span class="syn-keyword">if</span> (x &lt; t-&gt;data) t-&gt;l = <span class="syn-func">insert</span>(t-&gt;l, x);
+    <span class="syn-keyword">else</span> t-&gt;r = <span class="syn-func">insert</span>(t-&gt;r, x);
+    <span class="syn-keyword">return</span> t;
+}
+<span class="syn-type">void</span> <span class="syn-func">show</span>(<span class="syn-type">NODE</span> t, <span class="syn-type">int</span> type) {          <span class="syn-comment">// 2=in, 3=pre, 4=post</span>
+    <span class="syn-keyword">if</span> (!t) <span class="syn-keyword">return</span>;
+    <span class="syn-keyword">if</span> (type == <span class="syn-num">3</span>) <span class="syn-func">printf</span>(<span class="syn-string">"%d\n"</span>, t-&gt;data);
+    <span class="syn-func">show</span>(t-&gt;l, type);
+    <span class="syn-keyword">if</span> (type == <span class="syn-num">2</span>) <span class="syn-func">printf</span>(<span class="syn-string">"%d\n"</span>, t-&gt;data);
+    <span class="syn-func">show</span>(t-&gt;r, type);
+    <span class="syn-keyword">if</span> (type == <span class="syn-num">4</span>) <span class="syn-func">printf</span>(<span class="syn-string">"%d\n"</span>, t-&gt;data);
+}
+<span class="syn-type">int</span> <span class="syn-func">search</span>(<span class="syn-type">NODE</span> t, <span class="syn-type">int</span> k) {
+    <span class="syn-keyword">if</span> (!t) <span class="syn-keyword">return</span> <span class="syn-num">0</span>;
+    <span class="syn-keyword">if</span> (t-&gt;data == k) <span class="syn-keyword">return</span> <span class="syn-num">1</span>;
+    <span class="syn-keyword">return</span> <span class="syn-func">search</span>(k &lt; t-&gt;data ? t-&gt;l : t-&gt;r, k);
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">NODE</span> root = NULL;
+    <span class="syn-type">int</span> ch, n, i, x;
+    <span class="syn-keyword">while</span> (<span class="syn-num">1</span>) {
+        <span class="syn-func">printf</span>(<span class="syn-string">"\n1.Create\n2.Inorder\n3.Preorder\n4.Postorder\n5.Search\n6.Exit\n"</span>);
+        <span class="syn-func">printf</span>(<span class="syn-string">"Enter your choice : "</span>);
+        <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;ch);
+        <span class="syn-keyword">switch</span> (ch) {
+        <span class="syn-keyword">case</span> <span class="syn-num">1</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Enter the no. of elements : "</span>);
+                <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+                <span class="syn-func">printf</span>(<span class="syn-string">"Enter the %d elements\n"</span>, n);
+                <span class="syn-keyword">for</span> (i = <span class="syn-num">0</span>; i &lt; n; i++) { <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;x); root = <span class="syn-func">insert</span>(root, x); }
+                <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">2</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Inorder Traversal :\n"</span>); <span class="syn-func">show</span>(root, ch); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">3</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Preorder Traversal :\n"</span>); <span class="syn-func">show</span>(root, ch); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">4</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Postorder Traversal :\n"</span>); <span class="syn-func">show</span>(root, ch); <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">5</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Enter the element to search : "</span>);
+                <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;x);
+                <span class="syn-keyword">if</span> (<span class="syn-func">search</span>(root, x)) <span class="syn-func">printf</span>(<span class="syn-string">"Search is successful\n"</span>);
+                <span class="syn-keyword">else</span> <span class="syn-func">printf</span>(<span class="syn-string">"Search is not successful\n"</span>);
+                <span class="syn-keyword">break</span>;
+        <span class="syn-keyword">case</span> <span class="syn-num">6</span>: <span class="syn-func">exit</span>(<span class="syn-num">0</span>);
+        <span class="syn-keyword">default</span>: <span class="syn-func">printf</span>(<span class="syn-string">"Enter valid choice\n"</span>);
+        }
+    }
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (9p.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 9p.c -o 9p
+./9p</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 10ap.c -->
+    <article class="program-card" id="prog-10ap">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">10ap</span>
+          <h2 class="card-title">10ap.c</h2>
+          <span class="card-topic">Graph Traversal using BFS</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-10ap', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-10ap"><span class="syn-comment">/*Graph traversal using BFS*/</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-type">int</span> a[<span class="syn-num">50</span>][<span class="syn-num">50</span>], vis[<span class="syn-num">50</span>], n;
+<span class="syn-type">void</span> <span class="syn-func">bfs</span>(<span class="syn-type">int</span> v) {
+    <span class="syn-type">int</span> q[<span class="syn-num">50</span>], f = <span class="syn-num">0</span>, r = <span class="syn-num">0</span>, i;
+    q[<span class="syn-num">0</span>] = v; vis[v] = <span class="syn-num">1</span>;
+    <span class="syn-keyword">while</span> (f &lt;= r) {
+        v = q[f++];
+        <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+            <span class="syn-keyword">if</span> (a[v][i] &amp;&amp; !vis[i]) {
+                q[++r] = i; vis[i] = <span class="syn-num">1</span>;
+                <span class="syn-func">printf</span>(<span class="syn-string">"%d "</span>, i);
+            }
+    }
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> i, j, start;
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the no. of vertices : "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the adjacent matrix :\n"</span>);
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+        <span class="syn-keyword">for</span> (j = <span class="syn-num">1</span>; j &lt;= n; j++) <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;a[i][j]);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the starting vertex : "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;start);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Nodes reachable from vertex %d are : "</span>, start);
+    <span class="syn-func">bfs</span>(start);
+    <span class="syn-func">printf</span>(<span class="syn-string">"\nNodes not reachable from vertex %d are : "</span>, start);
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+        <span class="syn-keyword">if</span> (!vis[i]) <span class="syn-func">printf</span>(<span class="syn-string">"%d "</span>, i);
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (10ap.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 10ap.c -o 10ap
+./10ap</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- 10bp.c -->
+    <article class="program-card" id="prog-10bp">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="prog-num-badge">10bp</span>
+          <h2 class="card-title">10bp.c</h2>
+          <span class="card-topic">Graph Traversal using DFS</span>
+        </div>
+        <button class="copy-btn" onclick="copyProgram('prog-10bp', this)">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
+      <div class="code-container">
+        <pre><code id="code-prog-10bp"><span class="syn-comment">/*Graph traversal using DFS*/</span>
+<span class="syn-preproc">#include</span><span class="syn-string">&lt;stdio.h&gt;</span>
+<span class="syn-type">int</span> a[<span class="syn-num">50</span>][<span class="syn-num">50</span>], vis[<span class="syn-num">50</span>], n;
+<span class="syn-type">void</span> <span class="syn-func">dfs</span>(<span class="syn-type">int</span> v) {
+    <span class="syn-type">int</span> i;
+    vis[v] = <span class="syn-num">1</span>;
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+        <span class="syn-keyword">if</span> (a[v][i] &amp;&amp; !vis[i]) {
+            <span class="syn-func">printf</span>(<span class="syn-string">"%d "</span>, i);
+            <span class="syn-func">dfs</span>(i);
+        }
+}
+<span class="syn-type">int</span> <span class="syn-func">main</span>() {
+    <span class="syn-type">int</span> i, j, start;
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the no. of vertices : "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;n);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the adjacent matrix :\n"</span>);
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+        <span class="syn-keyword">for</span> (j = <span class="syn-num">1</span>; j &lt;= n; j++) <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;a[i][j]);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Enter the starting vertex : "</span>);
+    <span class="syn-func">scanf</span>(<span class="syn-string">"%d"</span>, &amp;start);
+    <span class="syn-func">printf</span>(<span class="syn-string">"Nodes reachable from vertex %d are : "</span>, start);
+    <span class="syn-func">dfs</span>(start);
+    <span class="syn-func">printf</span>(<span class="syn-string">"\nNodes not reachable from vertex %d are : "</span>, start);
+    <span class="syn-keyword">for</span> (i = <span class="syn-num">1</span>; i &lt;= n; i++)
+        <span class="syn-keyword">if</span> (!vis[i]) <span class="syn-func">printf</span>(<span class="syn-string">"%d "</span>, i);
+}</code></pre>
+      </div>
+      <div class="details-toggle">
+        <details>
+          <summary>How to Compile &amp; Run (10bp.c)</summary>
+          <div class="details-content">
+            <div class="details-box">
+              <div class="details-box-title">Compile &amp; Run</div>
+              <pre>gcc 10bp.c -o 10bp
+./10bp</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg class="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">Code copied to clipboard!</span>
+  </div>
+
+  <script>
+    const rawCodes = {
+  "prog-1p": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct day {\n    char *dayname;\n    int date;\n    char *activity;\n};\n\nvoid create(struct day *day) {\n    day->dayname = (char *)malloc(sizeof(char) * 20);\n    day->activity = (char *)malloc(sizeof(char) * 100);\n\n    printf(\"Enter the day name: \");\n    scanf(\"%19s\", day->dayname);\n\n    printf(\"Enter the date: \");\n    scanf(\"%d\", &day->date);\n\n    printf(\"Enter the activity: \");\n    scanf(\" %99[^\\n]\", day->activity);\n}\n\nvoid read(struct day *calendar, int n) {\n    int i;\n\n    printf(\"Enter the details of week\\n\");\n\n    for (i = 0; i < n; i++) {\n        printf(\"\\nDay %d\\n\", i + 1);\n        create(&calendar[i]);\n    }\n}\n\nvoid display(struct day *calendar, int n) {\n    int i;\n\n    printf(\"\\nDetails of week:\\n\");\n\n    for (i = 0; i < n; i++) {\n        printf(\"\\nDay %d\\n\", i + 1);\n        printf(\"Day Name: %s\\nDate: %d\\nActivity: %s\\n\",\n               calendar[i].dayname,\n               calendar[i].date,\n               calendar[i].activity);\n    }\n}\n\nvoid freemem(struct day *calendar, int n) {\n    int i;\n\n    for (i = 0; i < n; i++) {\n        free(calendar[i].dayname);\n        free(calendar[i].activity);\n    }\n}\n\nvoid main() {\n    int n;\n    struct day *calendar;\n\n    printf(\"Enter size of calendar = \");\n    scanf(\"%d\", &n);\n\n    calendar = (struct day *)malloc(sizeof(struct day) * n);\n\n    if (calendar == NULL) {\n        printf(\"Memory allocation failed\");\n    }\n\n    read(calendar, n);\n    display(calendar, n);\n\n    freemem(calendar, n);\n    free(calendar);\n\n}",
+  "prog-2p": "#include<stdio.h>\nchar str[100], pat[50], rep[50], ans[500];\nint main() {\n    int c = 0, m = 0, i = 0, j = 0, k, flag = 0;\n    printf(\"Enter the main string :\\n\");\n    scanf(\" %s\", str);\n    printf(\"Enter the pattern string :\\n\");\n    scanf(\" %s\", pat);\n    printf(\"Enter the replace string :\\n\");\n    scanf(\" %s\", rep);\n    while (str[c] != '\\0') {\n        if (str[m] == pat[i]) {\n            i++; m++;\n            if (pat[i] == '\\0') {            // full match\n                flag = 1;\n                for (k = 0; rep[k] != '\\0'; k++) ans[j++] = rep[k];\n                i = 0; c = m;\n            }\n        } else {\n            ans[j++] = str[c++];\n            m = c; i = 0;\n        }\n    }\n    ans[j] = '\\0';\n    if (flag) printf(\"\\n Resultant String is %s\", ans);\n    else printf(\"\\n Pattern String is not found\");\n}",
+  "prog-3p": "/*\nDevelop a menu driven program in c for the following operations on stack of integers\na. Push element\nb. pop\nc. Demonstrate overflow and underflow conditions.\nd. Demonstrate how stack can be used to check whether a string is a palindrome.\ne. Display Status\nf. exit\n\n*/\n\n#include<stdio.h>\n#include<stdlib.h>\n#include<string.h>\n#define max 5\nint i,top=-1,s[max],top1=-1;\nchar s1[20];\nint full(){\n    return((top==(max-1)?1:0));\n}\nint empty(){\n    return((top==-1)?1:0);\n}\nvoid push(int ele){\n    if(full()==1){\n        printf(\"Stack is full\\n\");\n    }\n    else{\n        s[++top]=ele;\n    }\n}\nvoid pop(){\n    if(empty()==1){printf(\"Stack is empty\\n\");}\n    else{\n        printf(\"Popped element: %d\\n\",s[top--]);\n    }\n}\nvoid display(){\n    if(empty()==1){printf(\"Stack is empty\\n\");}\n    else{\n        for(i=top;i>=0;i--){\n            printf(\"%d\\n\",s[i]);\n        }\n    }\n}\nvoid palindrome(char str[]){\n    int l,c=0;\n    top1=-1;\n    l=strlen(str);\n    for(i=0;str[i]!='\\0';i++)\n        s1[++top1] = str[i];\n    for(i=0;str[i]!='\\0';i++){\n        if(str[i]==s1[top1--])\n        c++;\n    }\n    if(l==c)\n        printf(\"\\n Palindrome\\n\");\n    else\n        printf(\"\\n Not a Palindrome\\n\");\n}\nint main(){\n    int ele,ch;\n    char str[20];\n    while(1){\n        printf(\"1.Push 2.Pop 3.Display 4.Palindrome 5. Exit\\n\");\n        printf(\"Enter your choice\\n\");\n        scanf(\"%d\", &ch);\n        switch(ch){\n            case 1:\n            printf(\"Enter element to push:\\n\");\n            scanf(\"%d\", &ele);\n            push(ele);\n            break;\n            case 2:\n            pop();\n            break;\n            case 3:\n            printf(\"Status of stack\\n\");\n            display();\n            break;\n            case 4:\n            printf(\"Enter a string:\\n\");\n            scanf(\"%s\",str);\n            palindrome(str);\n            break;\n            case 5:\n            exit(0);\n            default:\n            printf(\"Wrong choice. Choose Valid choice\\n\");\n        }\n    }\n    return 0;\n}",
+  "prog-4p": "/*\nDevelop a program in C for converting infix to postfix\n*/\n\n#include<stdio.h>\n#include<ctype.h>\n#include<string.h>\nchar s[20];\nint top=-1;\nchar infix[20],postfix[20];\nint precedence(char top, char cur){\n    if(top!='('&& cur==')')\n        return 1;\n    else if((top=='*'||top =='%'||top =='/'||top =='^')&&(cur=='+'||cur=='-'||cur=='*'||cur=='/'))\n        return 1;\n    else if((top =='+'||top =='-')&&(cur=='+'||cur=='-'))\n        return 1;\n    else \n        return 0;\n}\nvoid convert(){\n    int i=0,j=0;\n    char ch;\n    while(infix[i]!='\\0'){\n        ch=infix[i];\n        if(isalpha(ch)){\n            postfix[j++]=ch;\n            i++;\n        }\n        else{\n            while(top!=-1&&precedence(s[top],ch)==1){\n                postfix[j++] = s[top--];\n                if(top==-1||ch==')')\n                    s[++top]=ch;\n            }\n        }\n            \n        \n    }\n    while(top!=-1){\n        ch = s[top--];\n        if(ch!=')')\n            postfix[j++]=ch;   \n        }\n    postfix[j]='\\0';\n}\n\nvoid main(){\n    printf(\"\\n enter the infix expression\");\n    scanf(\"%s\",infix);\n    convert();\n    printf(\"\\n the postfix expression is\");\n    printf(\"%s\",postfix);\n}",
+  "prog-5ap": "/*\nEvaluate suffix/postfix expression\n*/\n#include<stdio.h>\n#include<string.h>\n#include<math.h>\n#include<stdlib.h>\nchar postfix[20];\nint s[20],top=-1;\nvoid push(int n){\n    s[++top]=n;\n}\nint pop(){\n    return s[top--];\n}\nint operation(int op1,char ch, int op2){\n    switch(ch){\n        case '+':\n            return(op1+op2);\n        case '-':\n            return(op1-op2);\n        case '*':\n            return(op1*op2);\n        case '/':\n            return(op1/op2);\n        case '%':\n            return(op1%op2);\n        case '^':\n            return(pow(op1,op2));\n        default:\n            printf(\"invalid operator\");\n            exit(0);\n    }\n}\nvoid evaluate(){\n    int i=0,res=0,op1,op2;\n    char symb;\n    while(postfix[i]!='\\0'){\n        symb = postfix[i++];\n        if(symb<='9'&&symb>='0'){\n            push(symb-'0');\n        }\n        else{\n            op2 = pop();\n            op1 = pop();\n            res = operation(op1,symb,op2);\n            push(res);\n        }\n    }\n    res=pop();\n    printf(\"Result=%d\\n\",res);\n}\nint main(){\n    printf(\"Enter a postfix expression:\");\n    scanf(\"%s\",postfix);\n    evaluate();\n    return 0;\n}",
+  "prog-5bp": "/*Tower of Hanoi*/\n\n#include<stdio.h>\nvoid toh(int n, char s, char a, char d) {\n    if (n == 1) { printf(\"move disk 1 from %c to %c\\n\", s, d); return; }\n    toh(n-1, s, d, a);\n    printf(\"move disk %d from %c to %c\\n\", n, s, d);\n    toh(n-1, a, s, d);\n}\nint main() {\n    int n;\n    printf(\"enter the no. of disks : \");\n    scanf(\"%d\", &n);\n    toh(n, 'A', 'B', 'C');\n}",
+  "prog-6p": "/*\nDevelop a menu driven program in C for the following operations on a circular queue ofcharacters\na. Insert\nb. Delete\nc. Demonstrate overflow and underflow\nd. Display\ne. exit\n*/\n#include<stdio.h>\n#include<stdlib.h>\n#define max 5\nchar q[max];\nint f,r;\nint full(){\n    return((f==r)?1:0);\n}\nvoid insert(char c){\n    r= (r+1)%max;\n    if(full()==1){\n        printf(\"Queue is full:\\n\");\n        r=(r==0?max-1:r-1);\n    \n    }\n    else\n        q[r]=c;\n}\n\nint empty(){\n    return((f==r)?1:0);\n}\nvoid delete(){\n    if(empty()==1)\n        printf(\"Queue is empty\\n\");\n    else {\n        f = (f+1)%max;\n        printf(\"Deleted element is %c\\n\",q[f]);\n    }\n}\nvoid display(){\n    if(empty()==1)\n    printf(\"Queue is empty\\n\");\n    else {\n        for(int i=(f+1)%max;i!=(r+1)%max;i=(i+1)%max){\n            printf(\"%c\\t\",q[i]);\n        }   \n    }\n}\n\nint main(){\n    char ele;\n    int choice;\n    f=max-1;\n    r=max-1;\n    while(1){\n        printf(\"\\n1.Insert 2.Delete 3.Display 4.Exit\");\n        printf(\"\\nEnter your choice\");\n        scanf(\"%d\",&choice);\n        switch(choice){\n            case 1: printf(\"Enter character to insert\");\n                    scanf(\" %c\",&ele);\n                    insert(ele);\n                    break;\n            case 2: delete();\n                    break;\n            case 3: display();\n                    break;\n            case 4: exit(0);\n                    break;\n            default: printf(\"Invalid choice\\n\");\n                     break;\n        }\n    }\n    return 0;\n}",
+  "prog-7p": "#include<stdio.h>\n#include<stdlib.h>\ntypedef struct node {\n    char usn[20], name[20], prog[20];\n    int sem; long ph;\n    struct node *link;\n} *NODE;\nNODE head = NULL;\nint count = 0;\nNODE get() {\n    NODE p = (NODE)malloc(sizeof(struct node));\n    printf(\"Enter the USN, Name, Program, Sem and Phone no\\n\");\n    scanf(\"%s %s %s %d %ld\", p->usn, p->name, p->prog, &p->sem, &p->ph);\n    p->link = NULL;\n    count++;\n    return p;\n}\nvoid front() { NODE p = get(); p->link = head; head = p; }\nvoid end() {\n    NODE p = get(), q;\n    if (head == NULL) { head = p; return; }\n    for (q = head; q->link; q = q->link);\n    q->link = p;\n}\nvoid del(int last) {\n    NODE p = head, q = NULL;\n    if (!head) { printf(\"List is empty\\n\"); return; }\n    if (last) for (; p->link; p = p->link) q = p;\n    if (q) q->link = NULL;\n    else head = p->link;\n    printf(\"Deleted data for USN is %s\\n\", p->usn);\n    free(p);\n    count--;\n}\nvoid display() {\n    NODE p;\n    if (!head) { printf(\"List is empty\\n\"); return; }\n    printf(\"Status\\nNumber of students data stored = %d\\n\", count);\n    for (p = head; p; p = p->link)\n        printf(\"USN:%s\\tName=%s\\tProgram=%s\\tSem=%d\\tPhone=%ld\\n\", p->usn, p->name, p->prog, p->sem, \np->ph);\n}\nint main() {\n    int ch, n, i;\n    while (1) {\n        printf(\"1:Create\\n2:Display\\n3:Insertend\\n4:Deleteend\\n5:Insertfront\\n6:Deletefront\\n7:Exit\\n\");\n        printf(\"Enter your choice : \");\n        scanf(\"%d\", &ch);\n        switch (ch) {\n        case 1: printf(\"Enter number of students : \");\n                scanf(\"%d\", &n);\n                for (i = 0; i < n; i++) front();\n                break;\n        case 2: display(); break;\n        case 3: end(); break;\n        case 4: del(1); break;\n        case 5: front(); break;\n        case 6: del(0); break;\n        case 7: exit(0);\n        default: printf(\"Invalid choice selected\\n\");\n        }\n    }\n}",
+  "prog-8p": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n    char ssn[20], name[20], des[20], dept[20];\n    float sal;\n    long ph;\n\n    struct node *l, *r;\n} *NODE;\n\nNODE head = NULL;\n\n\n// Create a new node\nNODE get() {\n    NODE p = (NODE)malloc(sizeof(struct node));\n\n    printf(\"Enter SSN, Name, Designation, Department, Salary and Phone no\\n\");\n\n    scanf(\"%s %s %s %s %f %ld\",\n          p->ssn, p->name, p->des, p->dept, &p->sal, &p->ph);\n\n    p->l = p->r = NULL;\n\n    return p;\n}\n\n\n// Insert at front\nvoid front() {\n    NODE p = get();\n\n    p->r = head;\n\n    if (head)\n        head->l = p;\n\n    head = p;\n}\n\n\n// Insert at end\nvoid end() {\n    NODE p = get(), q;\n\n    if (!head) {\n        head = p;\n        return;\n    }\n\n    for (q = head; q->r; q = q->r);\n\n    q->r = p;\n    p->l = q;\n}\n\n\n// Delete at front or end\nvoid del(int last) {\n    NODE p = head;\n\n    if (!head) {\n        printf(\"List is empty\\n\");\n        return;\n    }\n\n    if (last)\n        while (p->r)\n            p = p->r;\n\n    if (p->l)\n        p->l->r = p->r;\n    else\n        head = p->r;\n\n    if (p->r)\n        p->r->l = p->l;\n\n    printf(\"Deleted data for SSN is %s\\n\", p->ssn);\n\n    free(p);\n}\n\n\n// Display the list\nvoid display() {\n    NODE p;\n\n    if (!head)\n        printf(\"List is empty\\n\");\n\n    for (p = head; p; p = p->r) {\n        printf(\"SSN=%s\\tName=%s\\tDesignation=%s\\tDepartment=%s\\tSalary=%f\\tPhone=%ld\\n\",\n               p->ssn, p->name, p->des, p->dept, p->sal, p->ph);\n    }\n}\n\n\n// Main function\nint main() {\n    int ch, n, i;\n\n    while (1) {\n        printf(\"1. Create\\n\");\n        printf(\"2. Insert front\\n\");\n        printf(\"3. Insert end\\n\");\n        printf(\"4. Delete front\\n\");\n        printf(\"5. Delete end\\n\");\n        printf(\"6. Display\\n\");\n        printf(\"7. Exit\\n\");\n\n        printf(\"Enter your choice: \");\n        scanf(\"%d\", &ch);\n\n        switch (ch) {\n\n            case 1:\n                printf(\"Enter no. of nodes: \");\n                scanf(\"%d\", &n);\n\n                for (i = 0; i < n; i++)\n                    end();\n\n                break;\n\n            case 2:\n                front();\n                break;\n\n            case 3:\n                end();\n                break;\n\n            case 4:\n                del(0);\n                break;\n\n            case 5:\n                del(1);\n                break;\n\n            case 6:\n                display();\n                break;\n\n            case 7:\n                exit(0);\n\n            default:\n                printf(\"Invalid choice selected\\n\");\n        }\n    }\n}",
+  "prog-9p": "/*Menu-driven binary search tree of integers: create, traverse (inorder, preorder, postorder) and search a key.*/\n#include<stdio.h>\n#include<stdlib.h>\ntypedef struct node { int data; struct node *l, *r; } *NODE;\nNODE insert(NODE t, int x) {\n    if (!t) {\n        t = (NODE)malloc(sizeof(struct node));\n        t->data = x;\n        t->l = t->r = NULL;\n    }\n    else if (x < t->data) t->l = insert(t->l, x);\n    else t->r = insert(t->r, x);\n    return t;\n}\nvoid show(NODE t, int type) {          // 2=in, 3=pre, 4=post\n    if (!t) return;\n    if (type == 3) printf(\"%d\\n\", t->data);\n    show(t->l, type);\n    if (type == 2) printf(\"%d\\n\", t->data);\n    show(t->r, type);\n    if (type == 4) printf(\"%d\\n\", t->data);\n}\nint search(NODE t, int k) {\n    if (!t) return 0;\n    if (t->data == k) return 1;\n    return search(k < t->data ? t->l : t->r, k);\n}\nint main() {\n    NODE root = NULL;\n    int ch, n, i, x;\n    while (1) {\n        printf(\"\\n1.Create\\n2.Inorder\\n3.Preorder\\n4.Postorder\\n5.Search\\n6.Exit\\n\");\n        printf(\"Enter your choice : \");\n        scanf(\"%d\", &ch);\n        switch (ch) {\n        case 1: printf(\"Enter the no. of elements : \");\n                scanf(\"%d\", &n);\n                printf(\"Enter the %d elements\\n\", n);\n                for (i = 0; i < n; i++) { scanf(\"%d\", &x); root = insert(root, x); }\n                break;\n        case 2: printf(\"Inorder Traversal :\\n\"); show(root, ch); break;\n        case 3: printf(\"Preorder Traversal :\\n\"); show(root, ch); break;\n        case 4: printf(\"Postorder Traversal :\\n\"); show(root, ch); break;\n        case 5: printf(\"Enter the element to search : \");\n                scanf(\"%d\", &x);\n                if (search(root, x)) printf(\"Search is successful\\n\");\n                else printf(\"Search is not successful\\n\");\n                break;\n        case 6: exit(0);\n        default: printf(\"Enter valid choice\\n\");\n        }\n    }\n}",
+  "prog-10ap": "/*Graph traversal using BFS*/\n#include<stdio.h>\nint a[50][50], vis[50], n;\nvoid bfs(int v) {\n    int q[50], f = 0, r = 0, i;\n    q[0] = v; vis[v] = 1;\n    while (f <= r) {\n        v = q[f++];\n        for (i = 1; i <= n; i++)\n            if (a[v][i] && !vis[i]) {\n                q[++r] = i; vis[i] = 1;\n                printf(\"%d \", i);\n            }\n    }\n}\nint main() {\n    int i, j, start;\n    printf(\"Enter the no. of vertices : \");\n    scanf(\"%d\", &n);\n    printf(\"Enter the adjacent matrix :\\n\");\n    for (i = 1; i <= n; i++)\n        for (j = 1; j <= n; j++) scanf(\"%d\", &a[i][j]);\n    printf(\"Enter the starting vertex : \");\n    scanf(\"%d\", &start);\n    printf(\"Nodes reachable from vertex %d are : \", start);\n    bfs(start);\n    printf(\"\\nNodes not reachable from vertex %d are : \", start);\n    for (i = 1; i <= n; i++)\n        if (!vis[i]) printf(\"%d \", i);\n}",
+  "prog-10bp": "/*Graph traversal using DFS*/\n#include<stdio.h>\nint a[50][50], vis[50], n;\nvoid dfs(int v) {\n    int i;\n    vis[v] = 1;\n    for (i = 1; i <= n; i++)\n        if (a[v][i] && !vis[i]) {\n            printf(\"%d \", i);\n            dfs(i);\n        }\n}\nint main() {\n    int i, j, start;\n    printf(\"Enter the no. of vertices : \");\n    scanf(\"%d\", &n);\n    printf(\"Enter the adjacent matrix :\\n\");\n    for (i = 1; i <= n; i++)\n        for (j = 1; j <= n; j++) scanf(\"%d\", &a[i][j]);\n    printf(\"Enter the starting vertex : \");\n    scanf(\"%d\", &start);\n    printf(\"Nodes reachable from vertex %d are : \", start);\n    dfs(start);\n    printf(\"\\nNodes not reachable from vertex %d are : \", start);\n    for (i = 1; i <= n; i++)\n        if (!vis[i]) printf(\"%d \", i);\n}"
+};
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    async function copyProgram(progId, btn) {
+      const code = rawCodes[progId];
+      if (!code) return;
+
+      let success = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(code);
+          success = true;
+        } catch (err) {
+          success = fallbackCopy(code);
+        }
+      } else {
+        success = fallbackCopy(code);
+      }
+
+      if (success) {
+        const originalHtml = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Copied!</span>
+        `;
+        showToast(`Copied ${progId.replace('prog-', '')}.c code!`);
+
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalHtml;
+        }, 2000);
+      } else {
+        showToast('Failed to copy. Please copy manually.');
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+      let res = false;
+      try {
+        res = document.execCommand('copy');
+      } catch (e) {
+        res = false;
+      }
+      document.body.removeChild(textarea);
+      return res;
+    }
+  </script>
+</body>
+</html>
